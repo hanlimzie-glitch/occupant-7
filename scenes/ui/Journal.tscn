@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/Journal.gd" id="1_journal"]
+
+[node name="Journal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1_journal")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.04, 0.85)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -75.0
+offset_right = 130.0
+offset_bottom = 75.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.764706, 0.780392, 0.811765, 1)
+text = "JOURNAL — Memories"
+
+[node name="BandLabel" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.498039, 0.705882, 0.788235, 1)
+text = "State of mind: Uncertain"
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/VBox"]
+size_flags_vertical = 3
+
+[node name="List" type="VBoxContainer" parent="Panel/VBox/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Hint" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.541176, 0.556863, 0.6, 1)
+text = "[J] close"

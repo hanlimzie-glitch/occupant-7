@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/LevelState.gd" id="1_state"]
+
+[resource]
+script = ExtResource("1_state")
+id = "neutral"
+label = "Half-remembered"
+ambient_color = Color(0.16, 0.17, 0.2, 1)
+room_variant = "default"
+entity_aggression = 1.0
+entities_passive = false
+whisper = "Something is different since you slept."

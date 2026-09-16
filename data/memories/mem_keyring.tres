@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "keyring"
+title = "The Keyring"
+flashback_text = "A manager's keyring. Keys to every unit in the building. Why do you have keys to every door but your own memory?"
+accept_text = "I held the keys. Their safety was mine to keep."
+deny_text = "Just doing my job. Keys are just keys."
+truth_weight = 6
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1

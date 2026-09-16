@@ -1,0 +1,113 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/DialogueUI.gd" id="1_dlg"]
+
+[node name="DialogueUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1_dlg")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.35)
+
+[node name="PortraitLeft" type="TextureRect" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -132.0
+offset_right = 68.0
+offset_bottom = -36.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Silhouette" type="Polygon2D" parent="PortraitLeft"]
+color = Color(0.5, 0.45, 0.6, 0.9)
+polygon = PackedVector2Array(20, 96, 20, 40, 12, 30, 12, 18, 20, 8, 44, 8, 52, 18, 52, 30, 44, 40, 44, 96)
+
+[node name="PortraitRight" type="TextureRect" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -68.0
+offset_top = -132.0
+offset_right = -4.0
+offset_bottom = -36.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Silhouette" type="Polygon2D" parent="PortraitRight"]
+color = Color(0.5, 0.3, 0.28, 0.9)
+polygon = PackedVector2Array(20, 96, 20, 40, 12, 30, 12, 18, 20, 8, 44, 8, 52, 18, 52, 30, 44, 40, 44, 96)
+
+[node name="Bar" type="Panel" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -46.0
+offset_right = -2.0
+offset_bottom = -2.0
+
+[node name="Banner" type="Panel" parent="Bar"]
+offset_left = 6.0
+offset_top = -9.0
+offset_right = 96.0
+offset_bottom = 5.0
+
+[node name="Speaker" type="Label" parent="Bar/Banner"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 1.0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.86, 0.78, 0.55, 1)
+text = "?"
+
+[node name="Body" type="MarginContainer" parent="Bar"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = -8.0
+offset_bottom = -12.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+
+[node name="Line" type="RichTextLabel" parent="Bar/Body"]
+layout_mode = 2
+bbcode_enabled = false
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+theme_override_font_sizes/normal_font_size = 8
+theme_override_colors/default_color = Color(0.82, 0.83, 0.86, 1)
+text = "..."
+
+[node name="Hint" type="Label" parent="Bar"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = -12.0
+offset_right = -4.0
+offset_bottom = -2.0
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.541176, 0.556863, 0.6, 1)
+text = "[E] continue"

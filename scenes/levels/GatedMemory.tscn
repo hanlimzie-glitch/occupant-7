@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/GatedMemory.gd" id="1_gated"]
+
+[sub_resource type="RectangleShape2D" id="gated_shape"]
+size = Vector2(14, 14)
+
+[node name="GatedMemory" type="Area2D"]
+script = ExtResource("1_gated")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.24, 0.2, 0.15, 1)
+polygon = PackedVector2Array(-7, -5, 7, -5, 7, 5, -7, 5)
+
+[node name="Reels" type="Polygon2D" parent="."]
+color = Color(0.5, 0.45, 0.28, 0.9)
+polygon = PackedVector2Array(-4, -2, -1, -2, -1, 2, -4, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("gated_shape")

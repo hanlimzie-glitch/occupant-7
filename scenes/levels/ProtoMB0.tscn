@@ -1,0 +1,161 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/Level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/levels/MemoryObject.tscn" id="mem"]
+[ext_resource type="Resource" path="res://data/memories/mem_photograph.tres" id="frag"]
+
+[sub_resource type="RectangleShape2D" id="rect_406_6"]
+size = Vector2(406, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_306"]
+size = Vector2(6, 306)
+[sub_resource type="RectangleShape2D" id="rect_6_124"]
+size = Vector2(6, 124)
+
+[node name="ProtoMB0" type="Node2D"]
+script = ExtResource("level")
+darkness_path = NodePath("Darkness")
+camera_limit_enabled = true
+camera_limits = Rect2(-400, -150, 800, 300)
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.16, 0.17, 0.2, 1)
+
+[node name="RoomA" type="Node2D" parent="."]
+position = Vector2(-200, 0)
+
+[node name="Floor" type="Polygon2D" parent="RoomA"]
+color = Color(0.15, 0.17, 0.18, 1)
+polygon = PackedVector2Array(-198, -148, 198, -148, 198, 148, -198, 148)
+
+[node name="Walls" type="StaticBody2D" parent="RoomA"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="RoomA/Walls"]
+position = Vector2(0, -150)
+shape = SubResource("rect_406_6")
+
+[node name="WTopVis" type="Polygon2D" parent="RoomA"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(0, -150)
+polygon = PackedVector2Array(-203.0, -3.0, 203.0, -3.0, 203.0, 3.0, -203.0, 3.0)
+
+[node name="WBot" type="CollisionShape2D" parent="RoomA/Walls"]
+position = Vector2(0, 150)
+shape = SubResource("rect_406_6")
+
+[node name="WBotVis" type="Polygon2D" parent="RoomA"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(0, 150)
+polygon = PackedVector2Array(-203.0, -3.0, 203.0, -3.0, 203.0, 3.0, -203.0, 3.0)
+
+[node name="WLeft" type="CollisionShape2D" parent="RoomA/Walls"]
+position = Vector2(-200, 0)
+shape = SubResource("rect_6_306")
+
+[node name="WLeftVis" type="Polygon2D" parent="RoomA"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(-200, 0)
+polygon = PackedVector2Array(-3.0, -153.0, 3.0, -153.0, 3.0, 153.0, -3.0, 153.0)
+
+[node name="WRightT" type="CollisionShape2D" parent="RoomA/Walls"]
+position = Vector2(200, -88.0)
+shape = SubResource("rect_6_124")
+
+[node name="WRightTVis" type="Polygon2D" parent="RoomA"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(200, -88.0)
+polygon = PackedVector2Array(-3.0, -62.0, 3.0, -62.0, 3.0, 62.0, -3.0, 62.0)
+
+[node name="WRightB" type="CollisionShape2D" parent="RoomA/Walls"]
+position = Vector2(200, 88.0)
+shape = SubResource("rect_6_124")
+
+[node name="WRightBVis" type="Polygon2D" parent="RoomA"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(200, 88.0)
+polygon = PackedVector2Array(-3.0, -62.0, 3.0, -62.0, 3.0, 62.0, -3.0, 62.0)
+
+[node name="Label" type="Label" parent="RoomA"]
+offset_left = -194.0
+offset_top = -146.0
+offset_right = -110.0
+offset_bottom = -134.0
+theme_override_font_sizes/font_size = 10
+text = "ROOM A"
+
+[node name="RoomB" type="Node2D" parent="."]
+position = Vector2(200, 0)
+
+[node name="Floor" type="Polygon2D" parent="RoomB"]
+color = Color(0.17, 0.15, 0.16, 1)
+polygon = PackedVector2Array(-198, -148, 198, -148, 198, 148, -198, 148)
+
+[node name="Walls" type="StaticBody2D" parent="RoomB"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="RoomB/Walls"]
+position = Vector2(0, -150)
+shape = SubResource("rect_406_6")
+
+[node name="WTopVis" type="Polygon2D" parent="RoomB"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(0, -150)
+polygon = PackedVector2Array(-203.0, -3.0, 203.0, -3.0, 203.0, 3.0, -203.0, 3.0)
+
+[node name="WBot" type="CollisionShape2D" parent="RoomB/Walls"]
+position = Vector2(0, 150)
+shape = SubResource("rect_406_6")
+
+[node name="WBotVis" type="Polygon2D" parent="RoomB"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(0, 150)
+polygon = PackedVector2Array(-203.0, -3.0, 203.0, -3.0, 203.0, 3.0, -203.0, 3.0)
+
+[node name="WLeftT" type="CollisionShape2D" parent="RoomB/Walls"]
+position = Vector2(-200, -88.0)
+shape = SubResource("rect_6_124")
+
+[node name="WLeftTVis" type="Polygon2D" parent="RoomB"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(-200, -88.0)
+polygon = PackedVector2Array(-3.0, -62.0, 3.0, -62.0, 3.0, 62.0, -3.0, 62.0)
+
+[node name="WLeftB" type="CollisionShape2D" parent="RoomB/Walls"]
+position = Vector2(-200, 88.0)
+shape = SubResource("rect_6_124")
+
+[node name="WLeftBVis" type="Polygon2D" parent="RoomB"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(-200, 88.0)
+polygon = PackedVector2Array(-3.0, -62.0, 3.0, -62.0, 3.0, 62.0, -3.0, 62.0)
+
+[node name="WRight" type="CollisionShape2D" parent="RoomB/Walls"]
+position = Vector2(200, 0)
+shape = SubResource("rect_6_306")
+
+[node name="WRightVis" type="Polygon2D" parent="RoomB"]
+color = Color(0.28, 0.30, 0.34, 1)
+position = Vector2(200, 0)
+polygon = PackedVector2Array(-3.0, -153.0, 3.0, -153.0, 3.0, 153.0, -3.0, 153.0)
+
+[node name="Label" type="Label" parent="RoomB"]
+offset_left = -194.0
+offset_top = -146.0
+offset_right = -110.0
+offset_bottom = -134.0
+theme_override_font_sizes/font_size = 10
+text = "ROOM B"
+
+[node name="Mem_photo" parent="." instance=ExtResource("mem")]
+position = Vector2(300, -40)
+fragment = ExtResource("frag")
+verb = "The photograph"
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(-200, 0)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

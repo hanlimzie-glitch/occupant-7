@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EntityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/EntityData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "The Tenant"
+patrol_speed = 16.0
+chase_speed = 30.0
+sense_radius = 78.0
+sound_weight = 1.0
+light_weight = 1.4
+awareness_gain = 1.6
+awareness_decay = 0.7
+detect_threshold = 1.0
+detect_lose = 0.2
+search_time = 3.0
+needs_line_of_sight = true

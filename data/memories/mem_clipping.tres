@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "clipping"
+title = "The Clipping"
+flashback_text = "A newspaper scrap. 'MARLOWE COURT FIRE — 3 DEAD.' The date is three years ago. But you were just here. You are here now. ...Where are you, really?"
+accept_text = "This place burned. I shouldn't be walking it."
+deny_text = "Old news. A different building. It has to be."
+truth_weight = 18
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 0

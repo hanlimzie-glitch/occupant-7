@@ -1,0 +1,94 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/InteractionPrompt.gd" id="1_prompt"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LucidityOverlay.tscn" id="2_overlay"]
+[ext_resource type="Script" path="res://scenes/ui/LucidityBar.gd" id="3_bar"]
+[ext_resource type="Script" path="res://scenes/ui/BatteryIndicator.gd" id="4_battery"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MemoryDialog.tscn" id="5_memory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Journal.tscn" id="6_journal"]
+[ext_resource type="Script" path="res://scenes/ui/WhisperLabel.gd" id="7_whisper"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FinalChoice.tscn" id="9_finalchoice"]
+[ext_resource type="PackedScene" path="res://scenes/ui/NotePopup.tscn" id="10_note"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CodeLockUI.tscn" id="11_codelock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueUI.tscn" id="12_dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CardsMinigame.tscn" id="13_cards"]
+
+[node name="HUD" type="CanvasLayer"]
+
+[node name="Whisper" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 32.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.686275, 0.701961, 0.729412, 1)
+script = ExtResource("7_whisper")
+
+[node name="LucidityOverlay" parent="." instance=ExtResource("2_overlay")]
+
+[node name="LucidityBar" type="ProgressBar" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 12.0
+min_value = 0.0
+max_value = 100.0
+value = 80.0
+show_percentage = false
+script = ExtResource("3_bar")
+
+[node name="BatteryIndicator" type="Control" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -46.0
+offset_top = -14.0
+offset_right = -6.0
+offset_bottom = -6.0
+script = ExtResource("4_battery")
+
+[node name="Frame" type="Panel" parent="BatteryIndicator"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Fill" type="ColorRect" parent="BatteryIndicator/Frame"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.498039, 0.705882, 0.788235, 1)
+
+[node name="InteractionPrompt" type="Control" parent="."]
+script = ExtResource("1_prompt")
+custom_minimum_size = Vector2(60, 12)
+offset_right = 60.0
+offset_bottom = 12.0
+
+[node name="Label" type="Label" parent="InteractionPrompt"]
+offset_right = 60.0
+offset_bottom = 12.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.764706, 0.780392, 0.811765, 1)
+text = "[E]"
+
+[node name="MemoryDialog" parent="." instance=ExtResource("5_memory")]
+
+[node name="Journal" parent="." instance=ExtResource("6_journal")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause")]
+
+[node name="FinalChoice" parent="." instance=ExtResource("9_finalchoice")]
+
+[node name="NotePopup" parent="." instance=ExtResource("10_note")]
+
+[node name="CodeLockUI" parent="." instance=ExtResource("11_codelock")]
+
+[node name="DialogueUI" parent="." instance=ExtResource("12_dialogue")]
+
+[node name="CardsMinigame" parent="." instance=ExtResource("13_cards")]

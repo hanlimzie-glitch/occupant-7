@@ -1,0 +1,128 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/Level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scenes/levels/Act3Director.gd" id="4_director"]
+[ext_resource type="Script" path="res://scenes/levels/PanicShifter.gd" id="5_panic"]
+[ext_resource type="PackedScene" path="res://scenes/levels/MemoryObject.tscn" id="6_memory"]
+[ext_resource type="PackedScene" path="res://scenes/entities/mirror/MirrorAdam.tscn" id="7_mirror"]
+[ext_resource type="PackedScene" path="res://scenes/levels/FinalDoor.tscn" id="8_finaldoor"]
+[ext_resource type="Resource" path="res://data/memories/mem_the_choice.tres" id="9_choice"]
+[ext_resource type="Resource" path="res://data/memories/mem_the_door.tres" id="10_door"]
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(300, 8)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(8, 220)
+
+[sub_resource type="RectangleShape2D" id="seg"]
+size = Vector2(8, 60)
+
+[node name="Act3" type="Node2D"]
+script = ExtResource("1_level")
+respawn_point = NodePath("Spawn")
+darkness_path = NodePath("Darkness")
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.24, 0.12, 0.08, 1)
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("4_director")
+final_door_path = NodePath("../FinalDoor")
+intro_line = "The building is burning now. It was always burning."
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.129412, 0.098039, 0.086275, 1)
+polygon = PackedVector2Array(-146, -106, 146, -106, 146, 106, -146, 106)
+
+[node name="EmberGlow" type="Polygon2D" parent="."]
+color = Color(0.45, 0.18, 0.09, 0.35)
+polygon = PackedVector2Array(-146, 40, 146, 40, 146, 106, -146, 106)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -110)
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 110)
+shape = SubResource("wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(150, 0)
+shape = SubResource("wall_v")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -102.0
+offset_right = 60.0
+offset_bottom = -92.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.6, 0.35, 0.25, 1)
+text = "THE IN-BETWEEN"
+
+[node name="PanicShifter" type="Node" parent="."]
+script = ExtResource("5_panic")
+interval = 2.5
+segment_groups = [NodePath("../SegA"), NodePath("../SegB"), NodePath("../SegC")]
+
+[node name="SegA" type="StaticBody2D" parent="."]
+position = Vector2(-50, 0)
+
+[node name="Vis" type="Polygon2D" parent="SegA"]
+color = Color(0.2, 0.14, 0.11, 1)
+polygon = PackedVector2Array(-4, -30, 4, -30, 4, 30, -4, 30)
+
+[node name="Col" type="CollisionShape2D" parent="SegA"]
+shape = SubResource("seg")
+
+[node name="SegB" type="StaticBody2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="Vis" type="Polygon2D" parent="SegB"]
+color = Color(0.2, 0.14, 0.11, 1)
+polygon = PackedVector2Array(-4, -30, 4, -30, 4, 30, -4, 30)
+
+[node name="Col" type="CollisionShape2D" parent="SegB"]
+shape = SubResource("seg")
+
+[node name="SegC" type="StaticBody2D" parent="."]
+position = Vector2(50, 0)
+
+[node name="Vis" type="Polygon2D" parent="SegC"]
+color = Color(0.2, 0.14, 0.11, 1)
+polygon = PackedVector2Array(-4, -30, 4, -30, 4, 30, -4, 30)
+
+[node name="Col" type="CollisionShape2D" parent="SegC"]
+shape = SubResource("seg")
+
+[node name="Spawn" type="Marker2D" parent="."]
+position = Vector2(-120, 80)
+
+[node name="MemoryChoice" parent="." instance=ExtResource("6_memory")]
+position = Vector2(-110, -70)
+fragment = ExtResource("9_choice")
+verb = "Remember"
+
+[node name="MemoryDoor" parent="." instance=ExtResource("6_memory")]
+position = Vector2(110, -70)
+fragment = ExtResource("10_door")
+verb = "Remember"
+
+[node name="MirrorAdam" parent="." instance=ExtResource("7_mirror")]
+position = Vector2(0, -80)
+
+[node name="FinalDoor" parent="." instance=ExtResource("8_finaldoor")]
+position = Vector2(0, 90)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-120, 80)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

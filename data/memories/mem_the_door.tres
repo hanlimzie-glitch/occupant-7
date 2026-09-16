@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "the_door_unit7"
+title = "The Door"
+flashback_text = "Unit 7. The handle was warm, not hot. You could have opened it. Through the gap you saw her eyes find yours. Then you turned, and you walked down the stairs, and you lived."
+accept_text = "She saw me leave. I let her die."
+deny_text = "There was nothing anyone could have done."
+truth_weight = 30
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 0

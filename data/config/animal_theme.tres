@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AnimalThemeConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/config/AnimalThemeConfig.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+enabled = true
+paw_display_height = 16.0
+paw_min_alpha = 0.35
+paw_max_alpha = 0.95
+paw_z_index = 10
+paw_trail_spacing = 24.0
+paw_fade_duration = 0.3
+paw_light_mask = 0
+use_texture_for_cards = true
+animal_symbols = Array[String](["paw", "heart", "yarn", "fish", "mouse", "bell"])

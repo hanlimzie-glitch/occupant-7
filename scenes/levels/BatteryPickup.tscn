@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/BatteryPickup.gd" id="1_battery"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_battery"]
+size = Vector2(8, 12)
+
+[node name="BatteryPickup" type="Area2D"]
+script = ExtResource("1_battery")
+
+[node name="Sprite" type="Polygon2D" parent="."]
+color = Color(0.498039, 0.705882, 0.788235, 1)
+polygon = PackedVector2Array(-4, -6, 4, -6, 4, 6, -4, 6)
+
+[node name="Cap" type="Polygon2D" parent="."]
+color = Color(0.764706, 0.780392, 0.811765, 1)
+polygon = PackedVector2Array(-2, -8, 2, -8, 2, -6, -2, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_battery")

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/mirror/MirrorAdam.gd" id="1_mirror"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mirror"]
+size = Vector2(10, 8)
+
+[node name="MirrorAdam" type="CharacterBody2D" groups=["entity"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_mirror")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.235294, 0.435294, 0.541176, 0.75)
+polygon = PackedVector2Array(-5, -18, 5, -18, 5, 4, -5, 4)
+
+[node name="Sheen" type="Polygon2D" parent="."]
+color = Color(0.498039, 0.705882, 0.788235, 0.5)
+polygon = PackedVector2Array(-5, -18, 0, -18, 0, 4, -5, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mirror")

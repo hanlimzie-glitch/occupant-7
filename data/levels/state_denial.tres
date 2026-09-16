@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/LevelState.gd" id="1_state"]
+
+[resource]
+script = ExtResource("1_state")
+id = "denial"
+label = "The building coils"
+ambient_color = Color(0.1, 0.13, 0.11, 1)
+room_variant = "default"
+entity_aggression = 1.4
+entities_passive = false
+whisper = "The walls are further apart than you remember."

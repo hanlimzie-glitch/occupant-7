@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "hollis_recipe"
+title = "The Recipe"
+flashback_text = "Mrs. Hollis's handwriting, soft and looping. A recipe for the soup she left at your office door every winter. 'For the manager who works too hard.' You never thanked her. You never had them fixed the heater either."
+accept_text = "They were kind to me. I gave them nothing back."
+deny_text = "Old people. Always leaving things at doors."
+truth_weight = 8
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1

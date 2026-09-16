@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "common_room"
+title = "The Common Room"
+flashback_text = "This is where they gathered. Devon played the old piano; the children sang along — always the same little tune. It was warm here, once. Then you cut the heating to save money, and locked the door 'for maintenance.' It never reopened. They had nowhere left to be together."
+accept_text = "I took away the one warm room they shared."
+deny_text = "It was a cost. Every building trims what it can't afford."
+truth_weight = 10
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1

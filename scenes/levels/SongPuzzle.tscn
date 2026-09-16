@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/SongPuzzle.gd" id="1_song"]
+
+[sub_resource type="RectangleShape2D" id="song_shape"]
+size = Vector2(20, 16)
+
+[node name="SongPuzzle" type="Area2D"]
+script = ExtResource("1_song")
+
+[node name="Box" type="Polygon2D" parent="."]
+color = Color(0.36, 0.26, 0.16, 1)
+polygon = PackedVector2Array(-9, -7, 9, -7, 9, 7, -9, 7)
+
+[node name="Crank" type="Polygon2D" parent="."]
+color = Color(0.7, 0.62, 0.4, 0.9)
+polygon = PackedVector2Array(4, -3, 8, -3, 8, 3, 4, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("song_shape")

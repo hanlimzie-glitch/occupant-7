@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "rent_ledger"
+title = "The Ledger"
+flashback_text = "The rent ledger. Two sets of numbers — one for them, one for you. This is where it started. A little at first. It always starts a little at first."
+accept_text = "I took what wasn't mine."
+deny_text = "Creative accounting. Everyone did it back then."
+truth_weight = 8
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1

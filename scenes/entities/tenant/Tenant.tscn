@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scenes/entities/tenant/Tenant.gd" id="1_tenant"]
+[ext_resource type="Resource" path="res://data/entities/tenant_data.tres" id="2_data"]
+[ext_resource type="Script" path="res://components/DetectionComponent.gd" id="3_detect"]
+[ext_resource type="Script" path="res://components/StateMachine.gd" id="4_sm"]
+[ext_resource type="Script" path="res://scenes/entities/tenant/states/TenantPatrol.gd" id="5_patrol"]
+[ext_resource type="Script" path="res://scenes/entities/tenant/states/TenantChase.gd" id="6_chase"]
+[ext_resource type="Script" path="res://scenes/entities/tenant/states/TenantSearch.gd" id="7_search"]
+[ext_resource type="Script" path="res://components/CharacterAnimator.gd" id="8_anim"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tenant"]
+size = Vector2(10, 10)
+
+[node name="Tenant" type="CharacterBody2D" groups=["entity"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_tenant")
+data = ExtResource("2_data")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.078431, 0.086275, 0.098039, 1)
+polygon = PackedVector2Array(-6, -20, 6, -20, 5, 6, -5, 6)
+
+[node name="Ember" type="Polygon2D" parent="."]
+color = Color(0.721569, 0.227451, 0.117647, 1)
+polygon = PackedVector2Array(-3, -12, 3, -12, 2, -6, -2, -6)
+
+[node name="Animator" type="AnimatedSprite2D" parent="."]
+z_index = 20
+position = Vector2(0, -8)
+script = ExtResource("8_anim")
+json_key = ""
+sheet_key = "char_tenant_sheet"
+layout = "rows"
+frame_w = 192
+frame_h = 384
+idle_frames = 3
+walk_frames = 3
+display_height = 46.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tenant")
+
+[node name="DetectionComponent" type="Node2D" parent="."]
+script = ExtResource("3_detect")
+data = ExtResource("2_data")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("4_sm")
+initial_state = "Patrol"
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("5_patrol")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("6_chase")
+
+[node name="Search" type="Node" parent="StateMachine"]
+script = ExtResource("7_search")

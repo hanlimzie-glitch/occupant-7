@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EntityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/EntityData.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "The Inspector"
+patrol_speed = 20.0
+chase_speed = 40.0
+sense_radius = 90.0
+sound_weight = 0.6
+light_weight = 0.4
+awareness_gain = 2.2
+awareness_decay = 0.4
+detect_threshold = 1.0
+detect_lose = 0.15
+search_time = 6.0
+needs_line_of_sight = false

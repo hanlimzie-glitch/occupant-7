@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LucidityConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/config/LucidityConfig.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+start_value = 80.0
+max_value = 100.0
+drain_per_sec_near_entity = 4.0
+drain_per_sec_in_smoke = 8.0
+drain_on_trauma_event = 15.0
+regen_per_sec_in_light = 3.0
+regen_per_sec_near_mia = 6.0
+regen_on_accept_memory = 20.0
+threshold_clear = 70.0
+threshold_unease = 40.0
+threshold_distorted = 15.0
+shader_lerp_speed = 2.5

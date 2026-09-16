@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/FalseDoorPanel.gd" id="1_fd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fd"]
+size = Vector2(14, 20)
+
+[node name="FalseDoorPanel" type="Area2D"]
+script = ExtResource("1_fd")
+
+[node name="Frame" type="Polygon2D" parent="."]
+color = Color(0.196078, 0.145098, 0.113725, 1)
+polygon = PackedVector2Array(-7, -11, 7, -11, 7, 11, -7, 11)
+
+[node name="Panel" type="Polygon2D" parent="."]
+color = Color(0.24, 0.18, 0.14, 1)
+polygon = PackedVector2Array(-5, -9, 5, -9, 5, 9, -5, 9)
+
+[node name="Tell" type="Polygon2D" parent="."]
+color = Color(0.909804, 0.784314, 0.352941, 0.7)
+polygon = PackedVector2Array(-5, 8, 5, 8, 5, 10, -5, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fd")

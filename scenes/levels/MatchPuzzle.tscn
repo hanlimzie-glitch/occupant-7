@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/MatchPuzzle.gd" id="1_match"]
+
+[sub_resource type="RectangleShape2D" id="match_shape"]
+size = Vector2(20, 20)
+
+[node name="MatchPuzzle" type="Area2D"]
+script = ExtResource("1_match")
+
+[node name="Boxes" type="Polygon2D" parent="."]
+color = Color(0.35, 0.3, 0.18, 1)
+polygon = PackedVector2Array(-14, -10, 14, -10, 14, 10, -14, 10)
+
+[node name="Slots" type="Polygon2D" parent="."]
+color = Color(0.5, 0.45, 0.28, 0.8)
+polygon = PackedVector2Array(-12, -8, -6, -8, -6, 8, -12, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("match_shape")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "the_choice"
+title = "The Choice"
+flashback_text = "The night of the fire. You weren't there to help. You were there for the cash box and the papers that could hang you. You had them in your arms when you heard her."
+accept_text = "I came for the evidence. Not for them."
+deny_text = "I would have gone back. There just wasn't time."
+truth_weight = 25
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 0

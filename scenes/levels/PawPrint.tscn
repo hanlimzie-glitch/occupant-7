@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/PawPrint.gd" id="1_paw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_paw"]
+size = Vector2(14, 14)
+
+[node name="PawPrint" type="Area2D" groups=["paw_print"]]
+z_index = 10
+script = ExtResource("1_paw")
+verb = "Paw prints"
+title = "Small Paw Prints"
+body = "Tiny paw prints in the dust, heading toward Unit 7. A cat lived here — grey, with one ear torn. Mia called it Mr. Ears. It was the only thing she wouldn't leave behind."
+
+[node name="PawPad" type="Polygon2D" parent="."]
+color = Color(0.35, 0.32, 0.3, 0.85)
+polygon = PackedVector2Array(-3, -2, 3, -2, 3, 2, -3, 2)
+z_index = 10
+
+[node name="Toe1" type="Polygon2D" parent="."]
+position = Vector2(-3, -5)
+color = Color(0.35, 0.32, 0.3, 0.85)
+polygon = PackedVector2Array(-1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, 1.5)
+z_index = 10
+
+[node name="Toe2" type="Polygon2D" parent="."]
+position = Vector2(0, -6)
+color = Color(0.35, 0.32, 0.3, 0.85)
+polygon = PackedVector2Array(-1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, 1.5)
+z_index = 10
+
+[node name="Toe3" type="Polygon2D" parent="."]
+position = Vector2(3, -5)
+color = Color(0.35, 0.32, 0.3, 0.85)
+polygon = PackedVector2Array(-1.5, -1.5, 1.5, -1.5, 1.5, 1.5, -1.5, 1.5)
+z_index = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_paw")

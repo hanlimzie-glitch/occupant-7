@@ -1,0 +1,93 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/MemoryDialog.gd" id="1_dialog"]
+
+[node name="MemoryDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1_dialog")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -82.0
+offset_right = 150.0
+offset_bottom = 82.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.764706, 0.780392, 0.811765, 1)
+text = "Memory"
+
+[node name="Still" type="TextureRect" parent="Panel/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 56)
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Body" type="Label" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 60)
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.686275, 0.701961, 0.729412, 1)
+autowrap_mode = 3
+clip_text = true
+text = "..."
+
+[node name="AcceptPreview" type="Label" parent="Panel/VBox"]
+visible = false
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.498039, 0.705882, 0.788235, 1)
+autowrap_mode = 3
+text = "Accept preview"
+
+[node name="DenyPreview" type="Label" parent="Panel/VBox"]
+visible = false
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.721569, 0.4, 0.34, 1)
+autowrap_mode = 3
+text = "Deny preview"
+
+[node name="Continue" type="Button" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 8
+text = "Continue"
+
+[node name="Choices" type="HBoxContainer" parent="Panel/VBox"]
+visible = false
+theme_override_constants/separation = 6
+
+[node name="Accept" type="Button" parent="Panel/VBox/Choices"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.498039, 0.705882, 0.788235, 1)
+text = "Accept"
+
+[node name="Deny" type="Button" parent="Panel/VBox/Choices"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.721569, 0.4, 0.34, 1)
+text = "Deny"

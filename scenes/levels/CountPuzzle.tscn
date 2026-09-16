@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/CountPuzzle.gd" id="1_count"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_count"]
+size = Vector2(20, 20)
+
+[node name="CountPuzzle" type="Area2D"]
+script = ExtResource("1_count")
+
+[node name="Chairs" type="Node2D" parent="."]
+
+[node name="C1" type="Polygon2D" parent="Chairs"]
+position = Vector2(-24, -14)
+color = Color(0.36, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-4, -6, 4, -6, 4, 6, -4, 6)
+
+[node name="C2" type="Polygon2D" parent="Chairs"]
+position = Vector2(24, -14)
+color = Color(0.36, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-4, -6, 4, -6, 4, 6, -4, 6)
+
+[node name="C3" type="Polygon2D" parent="Chairs"]
+position = Vector2(-24, 14)
+color = Color(0.36, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-4, -6, 4, -6, 4, 6, -4, 6)
+
+[node name="C4" type="Polygon2D" parent="Chairs"]
+position = Vector2(24, 14)
+color = Color(0.36, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-4, -6, 4, -6, 4, 6, -4, 6)
+
+[node name="Table" type="Polygon2D" parent="."]
+color = Color(0.24, 0.18, 0.13, 1)
+polygon = PackedVector2Array(-10, -8, 10, -8, 10, 8, -10, 8)
+
+[node name="Prompt" type="Polygon2D" parent="."]
+position = Vector2(0, -22)
+color = Color(0.498039, 0.705882, 0.788235, 0.7)
+polygon = PackedVector2Array(-4, -3, 4, -3, 4, 3, -4, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_count")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "childs_drawing"
+title = "The Drawing"
+flashback_text = "A crayon house. A mother. A little girl. A grey rabbit with one ear. Someone was happy here. Before you."
+accept_text = "I remember this family."
+deny_text = "Just a child's scribble on a wall."
+truth_weight = 10
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1

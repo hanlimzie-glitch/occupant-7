@@ -1,0 +1,96 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://components/StateMachine.gd" id="2_sm"]
+[ext_resource type="Script" path="res://components/CharacterAnimator.gd" id="11_anim"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerIdle.gd" id="3_idle"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerWalk.gd" id="4_walk"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerSneak.gd" id="5_sneak"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerHide.gd" id="6_hide"]
+[ext_resource type="Script" path="res://components/InteractionSensor.gd" id="7_sensor"]
+[ext_resource type="Script" path="res://components/Flashlight.gd" id="8_flashlight"]
+[ext_resource type="Texture2D" path="res://assets/sprites/light_radial.png" id="9_lighttex"]
+[ext_resource type="Script" path="res://components/NoiseEmitter.gd" id="10_noise"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(10, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sensor"]
+radius = 20.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+z_index = 20
+script = ExtResource("1_player")
+
+[node name="Outline" type="Polygon2D" parent="."]
+light_mask = 2
+color = Color(0.04, 0.04, 0.06, 1)
+polygon = PackedVector2Array(-7, -22, 7, -22, 7, 7, -7, 7)
+
+[node name="BodyFill" type="Polygon2D" parent="."]
+color = Color(0.82, 0.83, 0.88, 1)
+polygon = PackedVector2Array(-5, -14, 5, -14, 5, 5, -5, 5)
+
+[node name="HeadFill" type="Polygon2D" parent="."]
+color = Color(0.88, 0.84, 0.8, 1)
+polygon = PackedVector2Array(-4, -20, 4, -20, 4, -13, -4, -13)
+
+[node name="Animator" type="AnimatedSprite2D" parent="."]
+z_index = 20
+position = Vector2(0, -8)
+script = ExtResource("11_anim")
+json_key = "char_adam_json"
+sheet_key = "char_adam_sheet"
+layout = "rows"
+frame_w = 192
+frame_h = 384
+idle_frames = 3
+walk_frames = 3
+display_height = 44.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Flashlight" type="PointLight2D" parent="."]
+texture = ExtResource("9_lighttex")
+enabled = false
+energy = 0.0
+script = ExtResource("8_flashlight")
+
+[node name="AmbientGlow" type="PointLight2D" parent="."]
+texture = ExtResource("9_lighttex")
+energy = 0.9
+texture_scale = 0.85
+
+[node name="NoiseEmitter" type="Node" parent="."]
+script = ExtResource("10_noise")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("2_sm")
+initial_state = "Idle"
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("3_idle")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("4_walk")
+
+[node name="Sneak" type="Node" parent="StateMachine"]
+script = ExtResource("5_sneak")
+
+[node name="Hide" type="Node" parent="StateMachine"]
+script = ExtResource("6_hide")
+
+[node name="InteractionSensor" type="Area2D" parent="."]
+script = ExtResource("7_sensor")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionSensor"]
+shape = SubResource("CircleShape2D_sensor")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1, 1)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

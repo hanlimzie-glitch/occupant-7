@@ -1,0 +1,2108 @@
+[gd_scene load_steps=57 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/Level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Bed.tscn" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/levels/DoorLeaf.tscn" id="doorleaf"]
+[ext_resource type="PackedScene" path="res://scenes/levels/MemoryObject.tscn" id="memory"]
+[ext_resource type="PackedScene" path="res://scenes/levels/HideSpot.tscn" id="hide"]
+[ext_resource type="PackedScene" path="res://scenes/levels/BatteryPickup.tscn" id="battery"]
+[ext_resource type="PackedScene" path="res://scenes/entities/tenant/Tenant.tscn" id="tenant"]
+[ext_resource type="Script" path="res://scenes/levels/Act1Director.gd" id="director"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ReadableObject.tscn" id="read"]
+[ext_resource type="PackedScene" path="res://scenes/levels/CodeLock.tscn" id="lock"]
+[ext_resource type="PackedScene" path="res://scenes/levels/SequencePuzzle.tscn" id="seq"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Obstacle.tscn" id="obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/levels/MatchPuzzle.tscn" id="match"]
+[ext_resource type="PackedScene" path="res://scenes/levels/GatedMemory.tscn" id="gated"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ItemPickup.tscn" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ChairPuzzle.tscn" id="chair"]
+[ext_resource type="PackedScene" path="res://scenes/entities/NPC.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/levels/FuseBox.tscn" id="fuse"]
+[ext_resource type="PackedScene" path="res://scenes/levels/SongPuzzle.tscn" id="song"]
+[ext_resource type="Resource" path="res://data/memories/mem_photograph.tres" id="frag_photograph"]
+[ext_resource type="Resource" path="res://data/memories/mem_childs_drawing.tres" id="frag_childs_drawing"]
+[ext_resource type="Resource" path="res://data/memories/mem_keyring.tres" id="frag_keyring"]
+[ext_resource type="Resource" path="res://data/memories/mem_complaint.tres" id="frag_complaint"]
+[ext_resource type="Resource" path="res://data/memories/mem_hollis_recipe.tres" id="frag_hollis_recipe"]
+[ext_resource type="Resource" path="res://data/memories/mem_mailbox_letters.tres" id="frag_mailbox_letters"]
+[ext_resource type="Resource" path="res://data/memories/mem_insurance_form.tres" id="frag_insurance_form"]
+[ext_resource type="Resource" path="res://data/memories/mem_rent_ledger.tres" id="frag_rent_ledger"]
+[ext_resource type="Resource" path="res://data/memories/mem_envelope.tres" id="frag_envelope"]
+[ext_resource type="Resource" path="res://data/memories/mem_tape.tres" id="frag_tape"]
+[ext_resource type="Resource" path="res://data/memories/mem_common_room.tres" id="frag_common_room"]
+
+[sub_resource type="RectangleShape2D" id="rect_306_6"]
+size = Vector2(306, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_246"]
+size = Vector2(6, 246)
+[sub_resource type="RectangleShape2D" id="rect_586_6"]
+size = Vector2(586, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_136"]
+size = Vector2(6, 136)
+[sub_resource type="RectangleShape2D" id="rect_1176_6"]
+size = Vector2(1176, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_146"]
+size = Vector2(6, 146)
+[sub_resource type="RectangleShape2D" id="rect_6_226"]
+size = Vector2(6, 226)
+[sub_resource type="RectangleShape2D" id="rect_286_6"]
+size = Vector2(286, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_206"]
+size = Vector2(6, 206)
+[sub_resource type="RectangleShape2D" id="rect_116_6"]
+size = Vector2(116, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_306"]
+size = Vector2(6, 306)
+[sub_resource type="RectangleShape2D" id="rect_326_6"]
+size = Vector2(326, 6)
+[sub_resource type="RectangleShape2D" id="rect_386_6"]
+size = Vector2(386, 6)
+[sub_resource type="RectangleShape2D" id="rect_266_6"]
+size = Vector2(266, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_196"]
+size = Vector2(6, 196)
+[sub_resource type="RectangleShape2D" id="rect_206_6"]
+size = Vector2(206, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_166"]
+size = Vector2(6, 166)
+[sub_resource type="RectangleShape2D" id="rect_146_6"]
+size = Vector2(146, 6)
+[sub_resource type="RectangleShape2D" id="rect_246_6"]
+size = Vector2(246, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_186"]
+size = Vector2(6, 186)
+[sub_resource type="RectangleShape2D" id="rect_406_6"]
+size = Vector2(406, 6)
+[sub_resource type="RectangleShape2D" id="rect_6_266"]
+size = Vector2(6, 266)
+[sub_resource type="RectangleShape2D" id="rect_6_236"]
+size = Vector2(6, 236)
+
+[node name="Act1" type="Node2D"]
+script = ExtResource("level")
+respawn_point = NodePath("Bed")
+darkness_path = NodePath("Darkness")
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.16, 0.17, 0.2, 1)
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("director")
+
+[node name="Unit7" type="Node2D" parent="."]
+position = Vector2(-1250, 0)
+
+[node name="Floor" type="Polygon2D" parent="Unit7"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-148, -118, 148, -118, 148, 118, -148, 118)
+
+[node name="Walls" type="StaticBody2D" parent="Unit7"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit7/Walls"]
+position = Vector2(0, -120)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit7/Walls"]
+position = Vector2(0, 120)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit7/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_246")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit7/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_246")
+
+[node name="Label" type="Label" parent="Unit7"]
+offset_left = -144.0
+offset_top = -116.0
+offset_right = -70.0
+offset_bottom = -106.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 7"
+
+[node name="HallW" type="Node2D" parent="."]
+position = Vector2(-800, 0)
+
+[node name="Floor" type="Polygon2D" parent="HallW"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-288, -63, 288, -63, 288, 63, -288, 63)
+
+[node name="Walls" type="StaticBody2D" parent="HallW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="HallW/Walls"]
+position = Vector2(0, -65)
+shape = SubResource("rect_586_6")
+
+[node name="WBot" type="CollisionShape2D" parent="HallW/Walls"]
+position = Vector2(0, 65)
+shape = SubResource("rect_586_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="HallW/Walls"]
+position = Vector2(-290, 0)
+shape = SubResource("rect_6_136")
+
+[node name="WRight" type="CollisionShape2D" parent="HallW/Walls"]
+position = Vector2(290, 0)
+shape = SubResource("rect_6_136")
+
+[node name="HallC" type="Node2D" parent="."]
+position = Vector2(165, 0)
+
+[node name="Floor" type="Polygon2D" parent="HallC"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-583, -68, 583, -68, 583, 68, -583, 68)
+
+[node name="Walls" type="StaticBody2D" parent="HallC"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="HallC/Walls"]
+position = Vector2(0, -70)
+shape = SubResource("rect_1176_6")
+
+[node name="WBot" type="CollisionShape2D" parent="HallC/Walls"]
+position = Vector2(0, 70)
+shape = SubResource("rect_1176_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="HallC/Walls"]
+position = Vector2(-585, 0)
+shape = SubResource("rect_6_146")
+
+[node name="WRight" type="CollisionShape2D" parent="HallC/Walls"]
+position = Vector2(585, 0)
+shape = SubResource("rect_6_146")
+
+[node name="Unit5" type="Node2D" parent="."]
+position = Vector2(1000, 0)
+
+[node name="Floor" type="Polygon2D" parent="Unit5"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-148, -108, 148, -108, 148, 108, -148, 108)
+
+[node name="Walls" type="StaticBody2D" parent="Unit5"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit5/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit5/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit5/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit5/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="Unit5"]
+offset_left = -144.0
+offset_top = -106.0
+offset_right = -70.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 5"
+
+[node name="Unit4" type="Node2D" parent="."]
+position = Vector2(-600, -300)
+
+[node name="Floor" type="Polygon2D" parent="Unit4"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-138, -98, 138, -98, 138, 98, -138, 98)
+
+[node name="Walls" type="StaticBody2D" parent="Unit4"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit4/Walls"]
+position = Vector2(0, -100)
+shape = SubResource("rect_286_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit4/Walls"]
+position = Vector2(0, 100)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit4/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_206")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit4/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_206")
+
+[node name="Label" type="Label" parent="Unit4"]
+offset_left = -134.0
+offset_top = -96.0
+offset_right = -60.0
+offset_bottom = -86.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 4"
+
+[node name="Unit3" type="Node2D" parent="."]
+position = Vector2(-600, -580)
+
+[node name="Floor" type="Polygon2D" parent="Unit3"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-138, -98, 138, -98, 138, 98, -138, 98)
+
+[node name="Walls" type="StaticBody2D" parent="Unit3"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit3/Walls"]
+position = Vector2(0, -100)
+shape = SubResource("rect_286_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit3/Walls"]
+position = Vector2(0, 100)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit3/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_206")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit3/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_206")
+
+[node name="Label" type="Label" parent="Unit3"]
+offset_left = -134.0
+offset_top = -96.0
+offset_right = -60.0
+offset_bottom = -86.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 3"
+
+[node name="HallN" type="Node2D" parent="."]
+position = Vector2(0, -300)
+
+[node name="Floor" type="Polygon2D" parent="HallN"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-53, -148, 53, -148, 53, 148, -53, 148)
+
+[node name="Walls" type="StaticBody2D" parent="HallN"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="HallN/Walls"]
+position = Vector2(0, -150)
+shape = SubResource("rect_116_6")
+
+[node name="WBot" type="CollisionShape2D" parent="HallN/Walls"]
+position = Vector2(0, 150)
+shape = SubResource("rect_116_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="HallN/Walls"]
+position = Vector2(-55, 0)
+shape = SubResource("rect_6_306")
+
+[node name="WRight" type="CollisionShape2D" parent="HallN/Walls"]
+position = Vector2(55, 0)
+shape = SubResource("rect_6_306")
+
+[node name="Unit6" type="Node2D" parent="."]
+position = Vector2(0, -580)
+
+[node name="Floor" type="Polygon2D" parent="Unit6"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-148, -108, 148, -108, 148, 108, -148, 108)
+
+[node name="Walls" type="StaticBody2D" parent="Unit6"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit6/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit6/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit6/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit6/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="Unit6"]
+offset_left = -144.0
+offset_top = -106.0
+offset_right = -70.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 6"
+
+[node name="RecRoom" type="Node2D" parent="."]
+position = Vector2(300, -300)
+
+[node name="Floor" type="Polygon2D" parent="RecRoom"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-138, -108, 138, -108, 138, 108, -138, 108)
+
+[node name="Walls" type="StaticBody2D" parent="RecRoom"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="RecRoom/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_286_6")
+
+[node name="WBot" type="CollisionShape2D" parent="RecRoom/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="RecRoom/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="RecRoom/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="RecRoom"]
+offset_left = -134.0
+offset_top = -106.0
+offset_right = -60.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "COMMON ROOM"
+
+[node name="Unit8" type="Node2D" parent="."]
+position = Vector2(340, -580)
+
+[node name="Floor" type="Polygon2D" parent="Unit8"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-158, -118, 158, -118, 158, 118, -158, 118)
+
+[node name="Walls" type="StaticBody2D" parent="Unit8"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit8/Walls"]
+position = Vector2(0, -120)
+shape = SubResource("rect_326_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit8/Walls"]
+position = Vector2(0, 120)
+shape = SubResource("rect_326_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit8/Walls"]
+position = Vector2(-160, 0)
+shape = SubResource("rect_6_246")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit8/Walls"]
+position = Vector2(160, 0)
+shape = SubResource("rect_6_246")
+
+[node name="Label" type="Label" parent="Unit8"]
+offset_left = -154.0
+offset_top = -116.0
+offset_right = -80.0
+offset_bottom = -106.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 8"
+
+[node name="Unit9" type="Node2D" parent="."]
+position = Vector2(1000, -300)
+
+[node name="Floor" type="Polygon2D" parent="Unit9"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-138, -98, 138, -98, 138, 98, -138, 98)
+
+[node name="Walls" type="StaticBody2D" parent="Unit9"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Unit9/Walls"]
+position = Vector2(0, -100)
+shape = SubResource("rect_286_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Unit9/Walls"]
+position = Vector2(0, 100)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Unit9/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_206")
+
+[node name="WRight" type="CollisionShape2D" parent="Unit9/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_206")
+
+[node name="Label" type="Label" parent="Unit9"]
+offset_left = -134.0
+offset_top = -96.0
+offset_right = -60.0
+offset_bottom = -86.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "UNIT 9"
+
+[node name="HallS" type="Node2D" parent="."]
+position = Vector2(0, 320)
+
+[node name="Floor" type="Polygon2D" parent="HallS"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-188, -68, 188, -68, 188, 68, -188, 68)
+
+[node name="Walls" type="StaticBody2D" parent="HallS"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="HallS/Walls"]
+position = Vector2(0, -70)
+shape = SubResource("rect_386_6")
+
+[node name="WBot" type="CollisionShape2D" parent="HallS/Walls"]
+position = Vector2(0, 70)
+shape = SubResource("rect_386_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="HallS/Walls"]
+position = Vector2(-190, 0)
+shape = SubResource("rect_6_146")
+
+[node name="WRight" type="CollisionShape2D" parent="HallS/Walls"]
+position = Vector2(190, 0)
+shape = SubResource("rect_6_146")
+
+[node name="Bathroom" type="Node2D" parent="."]
+position = Vector2(-380, 320)
+
+[node name="Floor" type="Polygon2D" parent="Bathroom"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-128, -93, 128, -93, 128, 93, -128, 93)
+
+[node name="Walls" type="StaticBody2D" parent="Bathroom"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Bathroom/Walls"]
+position = Vector2(0, -95)
+shape = SubResource("rect_266_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Bathroom/Walls"]
+position = Vector2(0, 95)
+shape = SubResource("rect_266_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Bathroom/Walls"]
+position = Vector2(-130, 0)
+shape = SubResource("rect_6_196")
+
+[node name="WRight" type="CollisionShape2D" parent="Bathroom/Walls"]
+position = Vector2(130, 0)
+shape = SubResource("rect_6_196")
+
+[node name="Label" type="Label" parent="Bathroom"]
+offset_left = -124.0
+offset_top = -91.0
+offset_right = -50.0
+offset_bottom = -81.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "LAVATORY"
+
+[node name="Closet" type="Node2D" parent="."]
+position = Vector2(-700, 320)
+
+[node name="Floor" type="Polygon2D" parent="Closet"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-98, -78, 98, -78, 98, 78, -98, 78)
+
+[node name="Walls" type="StaticBody2D" parent="Closet"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Closet/Walls"]
+position = Vector2(0, -80)
+shape = SubResource("rect_206_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Closet/Walls"]
+position = Vector2(0, 80)
+shape = SubResource("rect_206_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Closet/Walls"]
+position = Vector2(-100, 0)
+shape = SubResource("rect_6_166")
+
+[node name="WRight" type="CollisionShape2D" parent="Closet/Walls"]
+position = Vector2(100, 0)
+shape = SubResource("rect_6_166")
+
+[node name="Label" type="Label" parent="Closet"]
+offset_left = -94.0
+offset_top = -76.0
+offset_right = -20.0
+offset_bottom = -66.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "CLOSET"
+
+[node name="Laundry" type="Node2D" parent="."]
+position = Vector2(380, 320)
+
+[node name="Floor" type="Polygon2D" parent="Laundry"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-128, -93, 128, -93, 128, 93, -128, 93)
+
+[node name="Walls" type="StaticBody2D" parent="Laundry"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Laundry/Walls"]
+position = Vector2(0, -95)
+shape = SubResource("rect_266_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Laundry/Walls"]
+position = Vector2(0, 95)
+shape = SubResource("rect_266_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Laundry/Walls"]
+position = Vector2(-130, 0)
+shape = SubResource("rect_6_196")
+
+[node name="WRight" type="CollisionShape2D" parent="Laundry/Walls"]
+position = Vector2(130, 0)
+shape = SubResource("rect_6_196")
+
+[node name="Label" type="Label" parent="Laundry"]
+offset_left = -124.0
+offset_top = -91.0
+offset_right = -50.0
+offset_bottom = -81.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "LAUNDRY"
+
+[node name="Stairwell" type="Node2D" parent="."]
+position = Vector2(0, 620)
+
+[node name="Floor" type="Polygon2D" parent="Stairwell"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-68, -118, 68, -118, 68, 118, -68, 118)
+
+[node name="Walls" type="StaticBody2D" parent="Stairwell"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Stairwell/Walls"]
+position = Vector2(0, -120)
+shape = SubResource("rect_146_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Stairwell/Walls"]
+position = Vector2(0, 120)
+shape = SubResource("rect_146_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Stairwell/Walls"]
+position = Vector2(-70, 0)
+shape = SubResource("rect_6_246")
+
+[node name="WRight" type="CollisionShape2D" parent="Stairwell/Walls"]
+position = Vector2(70, 0)
+shape = SubResource("rect_6_246")
+
+[node name="Label" type="Label" parent="Stairwell"]
+offset_left = -64.0
+offset_top = -116.0
+offset_right = 10.0
+offset_bottom = -106.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "STAIRWELL"
+
+[node name="RoofAcc" type="Node2D" parent="."]
+position = Vector2(320, 620)
+
+[node name="Floor" type="Polygon2D" parent="RoofAcc"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-118, -88, 118, -88, 118, 88, -118, 88)
+
+[node name="Walls" type="StaticBody2D" parent="RoofAcc"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="RoofAcc/Walls"]
+position = Vector2(0, -90)
+shape = SubResource("rect_246_6")
+
+[node name="WBot" type="CollisionShape2D" parent="RoofAcc/Walls"]
+position = Vector2(0, 90)
+shape = SubResource("rect_246_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="RoofAcc/Walls"]
+position = Vector2(-120, 0)
+shape = SubResource("rect_6_186")
+
+[node name="WRight" type="CollisionShape2D" parent="RoofAcc/Walls"]
+position = Vector2(120, 0)
+shape = SubResource("rect_6_186")
+
+[node name="Label" type="Label" parent="RoofAcc"]
+offset_left = -114.0
+offset_top = -86.0
+offset_right = -40.0
+offset_bottom = -76.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "ROOF ACCESS"
+
+[node name="Lobby" type="Node2D" parent="."]
+position = Vector2(0, 900)
+
+[node name="Floor" type="Polygon2D" parent="Lobby"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-198, -128, 198, -128, 198, 128, -198, 128)
+
+[node name="Walls" type="StaticBody2D" parent="Lobby"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(0, -130)
+shape = SubResource("rect_406_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(0, 130)
+shape = SubResource("rect_406_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(-200, 0)
+shape = SubResource("rect_6_266")
+
+[node name="WRight" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(200, 0)
+shape = SubResource("rect_6_266")
+
+[node name="Label" type="Label" parent="Lobby"]
+offset_left = -194.0
+offset_top = -126.0
+offset_right = -120.0
+offset_bottom = -116.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "LOBBY"
+
+[node name="Office" type="Node2D" parent="."]
+position = Vector2(520, 900)
+
+[node name="Floor" type="Polygon2D" parent="Office"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-148, -108, 148, -108, 148, 108, -148, 108)
+
+[node name="Walls" type="StaticBody2D" parent="Office"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Office/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Office/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Office/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="Office/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="Office"]
+offset_left = -144.0
+offset_top = -106.0
+offset_right = -70.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "OFFICE"
+
+[node name="Storage" type="Node2D" parent="."]
+position = Vector2(-520, 900)
+
+[node name="Floor" type="Polygon2D" parent="Storage"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-148, -108, 148, -108, 148, 108, -148, 108)
+
+[node name="Walls" type="StaticBody2D" parent="Storage"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Storage/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Storage/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Storage/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="Storage/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="Storage"]
+offset_left = -144.0
+offset_top = -106.0
+offset_right = -70.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "STORAGE"
+
+[node name="Records" type="Node2D" parent="."]
+position = Vector2(900, 900)
+
+[node name="Floor" type="Polygon2D" parent="Records"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-148, -108, 148, -108, 148, 108, -148, 108)
+
+[node name="Walls" type="StaticBody2D" parent="Records"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Records/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Records/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Records/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="Records/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="Records"]
+offset_left = -144.0
+offset_top = -106.0
+offset_right = -70.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "RECORDS"
+
+[node name="Boiler" type="Node2D" parent="."]
+position = Vector2(0, 1200)
+
+[node name="Floor" type="Polygon2D" parent="Boiler"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-158, -108, 158, -108, 158, 108, -158, 108)
+
+[node name="Walls" type="StaticBody2D" parent="Boiler"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Boiler/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_326_6")
+
+[node name="WBot" type="CollisionShape2D" parent="Boiler/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_326_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Boiler/Walls"]
+position = Vector2(-160, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="Boiler/Walls"]
+position = Vector2(160, 0)
+shape = SubResource("rect_6_226")
+
+[node name="Label" type="Label" parent="Boiler"]
+offset_left = -154.0
+offset_top = -106.0
+offset_right = -80.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "BOILER ROOM"
+
+[node name="Gallery" type="Node2D" parent="."]
+position = Vector2(1380, 0)
+
+[node name="Floor" type="Polygon2D" parent="Gallery"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-148, -120, 150, -120, 150, 118, -148, 118)
+
+[node name="Walls" type="StaticBody2D" parent="Gallery"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WBot" type="CollisionShape2D" parent="Gallery/Walls"]
+position = Vector2(0, 120)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="Gallery/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_246")
+
+[node name="Label" type="Label" parent="Gallery"]
+offset_left = -144.0
+offset_top = -116.0
+offset_right = -70.0
+offset_bottom = -106.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "GALLERY"
+
+[node name="GalleryN" type="Node2D" parent="."]
+position = Vector2(1380, -240)
+
+[node name="Floor" type="Polygon2D" parent="GalleryN"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-148, -118, 148, -118, 148, 120, -148, 120)
+
+[node name="Walls" type="StaticBody2D" parent="GalleryN"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="GalleryN/Walls"]
+position = Vector2(0, -120)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="GalleryN/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_246")
+
+[node name="WRight" type="CollisionShape2D" parent="GalleryN/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_246")
+
+[node name="GalleryE" type="Node2D" parent="."]
+position = Vector2(1680, 0)
+
+[node name="Floor" type="Polygon2D" parent="GalleryE"]
+color = Color(0.152, 0.176, 0.18, 1)
+polygon = PackedVector2Array(-150, -118, 148, -118, 148, 118, -150, 118)
+
+[node name="Walls" type="StaticBody2D" parent="GalleryE"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="GalleryE/Walls"]
+position = Vector2(0, -120)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="GalleryE/Walls"]
+position = Vector2(0, 120)
+shape = SubResource("rect_306_6")
+
+[node name="WRight" type="CollisionShape2D" parent="GalleryE/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_246")
+
+[node name="Atrium" type="Node2D" parent="."]
+position = Vector2(0, 1650)
+
+[node name="Floor" type="Polygon2D" parent="Atrium"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-140, -110, 140, -110, 140, 110, -140, 110)
+
+[node name="Walls" type="StaticBody2D" parent="Atrium"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Label" type="Label" parent="Atrium"]
+offset_left = -134.0
+offset_top = -106.0
+offset_right = -60.0
+offset_bottom = -96.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "ATRIUM"
+
+[node name="AtriumN" type="Node2D" parent="."]
+position = Vector2(0, 1430)
+
+[node name="Floor" type="Polygon2D" parent="AtriumN"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-138, -108, 138, -108, 138, 110, -138, 110)
+
+[node name="Walls" type="StaticBody2D" parent="AtriumN"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="AtriumN/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="AtriumN/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="AtriumN/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="AtriumS" type="Node2D" parent="."]
+position = Vector2(0, 1870)
+
+[node name="Floor" type="Polygon2D" parent="AtriumS"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-138, -110, 138, -110, 138, 108, -138, 108)
+
+[node name="Walls" type="StaticBody2D" parent="AtriumS"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WBot" type="CollisionShape2D" parent="AtriumS/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="AtriumS/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WRight" type="CollisionShape2D" parent="AtriumS/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="AtriumE" type="Node2D" parent="."]
+position = Vector2(280, 1650)
+
+[node name="Floor" type="Polygon2D" parent="AtriumE"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-140, -108, 138, -108, 138, 108, -140, 108)
+
+[node name="Walls" type="StaticBody2D" parent="AtriumE"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="AtriumE/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_286_6")
+
+[node name="WBot" type="CollisionShape2D" parent="AtriumE/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_286_6")
+
+[node name="WRight" type="CollisionShape2D" parent="AtriumE/Walls"]
+position = Vector2(140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="AtriumW" type="Node2D" parent="."]
+position = Vector2(-280, 1650)
+
+[node name="Floor" type="Polygon2D" parent="AtriumW"]
+color = Color(0.12, 0.14, 0.155, 1)
+polygon = PackedVector2Array(-138, -108, 140, -108, 140, 108, -138, 108)
+
+[node name="Walls" type="StaticBody2D" parent="AtriumW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="AtriumW/Walls"]
+position = Vector2(0, -110)
+shape = SubResource("rect_286_6")
+
+[node name="WBot" type="CollisionShape2D" parent="AtriumW/Walls"]
+position = Vector2(0, 110)
+shape = SubResource("rect_286_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="AtriumW/Walls"]
+position = Vector2(-140, 0)
+shape = SubResource("rect_6_226")
+
+[node name="WardW" type="Node2D" parent="."]
+position = Vector2(-1550, -620)
+
+[node name="Floor" type="Polygon2D" parent="WardW"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-148, -113, 150, -113, 150, 113, -148, 113)
+
+[node name="Walls" type="StaticBody2D" parent="WardW"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="WardW/Walls"]
+position = Vector2(0, -115)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="WardW/Walls"]
+position = Vector2(0, 115)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="WardW/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_236")
+
+[node name="Ward" type="Node2D" parent="."]
+position = Vector2(-1250, -620)
+
+[node name="Floor" type="Polygon2D" parent="Ward"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-150, -113, 150, -113, 150, 115, -150, 115)
+
+[node name="Walls" type="StaticBody2D" parent="Ward"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="Ward/Walls"]
+position = Vector2(0, -115)
+shape = SubResource("rect_306_6")
+
+[node name="Label" type="Label" parent="Ward"]
+offset_left = -144.0
+offset_top = -111.0
+offset_right = -70.0
+offset_bottom = -101.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "WEST WARD"
+
+[node name="WardE" type="Node2D" parent="."]
+position = Vector2(-950, -620)
+
+[node name="Floor" type="Polygon2D" parent="WardE"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-150, -113, 148, -113, 148, 113, -150, 113)
+
+[node name="Walls" type="StaticBody2D" parent="WardE"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WTop" type="CollisionShape2D" parent="WardE/Walls"]
+position = Vector2(0, -115)
+shape = SubResource("rect_306_6")
+
+[node name="WBot" type="CollisionShape2D" parent="WardE/Walls"]
+position = Vector2(0, 115)
+shape = SubResource("rect_306_6")
+
+[node name="WRight" type="CollisionShape2D" parent="WardE/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_236")
+
+[node name="WardS" type="Node2D" parent="."]
+position = Vector2(-1250, -390)
+
+[node name="Floor" type="Polygon2D" parent="WardS"]
+color = Color(0.105, 0.113, 0.125, 1)
+polygon = PackedVector2Array(-148, -115, 148, -115, 148, 113, -148, 113)
+
+[node name="Walls" type="StaticBody2D" parent="WardS"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="WBot" type="CollisionShape2D" parent="WardS/Walls"]
+position = Vector2(0, 115)
+shape = SubResource("rect_306_6")
+
+[node name="WLeft" type="CollisionShape2D" parent="WardS/Walls"]
+position = Vector2(-150, 0)
+shape = SubResource("rect_6_236")
+
+[node name="WRight" type="CollisionShape2D" parent="WardS/Walls"]
+position = Vector2(150, 0)
+shape = SubResource("rect_6_236")
+
+[node name="Door_Unit7_HallW" parent="Unit7" instance=ExtResource("door")]
+position = Vector2(138, 0)
+verb = "To HallW"
+target_marker = NodePath("Markers/m_HallW_from_Unit7")
+
+[node name="Door_HallW_Unit7" parent="HallW" instance=ExtResource("door")]
+position = Vector2(-278, 0)
+verb = "To UNIT 7"
+target_marker = NodePath("Markers/m_Unit7_from_HallW")
+
+[node name="Door_HallW_HallC" parent="HallW" instance=ExtResource("door")]
+position = Vector2(278, 0)
+verb = "To HallC"
+target_marker = NodePath("Markers/m_HallC_from_HallW")
+
+[node name="Door_HallC_HallW" parent="HallC" instance=ExtResource("door")]
+position = Vector2(-573, 0)
+verb = "To HallW"
+target_marker = NodePath("Markers/m_HallW_from_HallC")
+
+[node name="Door_HallC_Unit5" parent="HallC" instance=ExtResource("door")]
+position = Vector2(573, 0)
+verb = "To UNIT 5"
+target_marker = NodePath("Markers/m_Unit5_from_HallC")
+
+[node name="Door_Unit5_HallC" parent="Unit5" instance=ExtResource("door")]
+position = Vector2(-138, 0)
+verb = "To HallC"
+target_marker = NodePath("Markers/m_HallC_from_Unit5")
+
+[node name="Door_HallW_Unit4" parent="HallW" instance=ExtResource("door")]
+position = Vector2(200, -53)
+verb = "To UNIT 4"
+target_marker = NodePath("Markers/m_Unit4_from_HallW")
+
+[node name="Door_Unit4_HallW" parent="Unit4" instance=ExtResource("door")]
+position = Vector2(-116, 88)
+verb = "To HallW"
+target_marker = NodePath("Markers/m_HallW_from_Unit4")
+
+[node name="Door_Unit4_Unit3" parent="Unit4" instance=ExtResource("door")]
+position = Vector2(0, -88)
+verb = "To UNIT 3"
+target_marker = NodePath("Markers/m_Unit3_from_Unit4")
+required_flag = "has_master_key"
+locked_message = "Unit 3. The lock is painted over. Whatever's in here stays in here."
+
+[node name="Door_Unit3_Unit4" parent="Unit3" instance=ExtResource("door")]
+position = Vector2(0, 88)
+verb = "To UNIT 4"
+target_marker = NodePath("Markers/m_Unit4_from_Unit3")
+
+[node name="Door_HallC_HallN" parent="HallC" instance=ExtResource("door")]
+position = Vector2(-165, -58)
+verb = "To HallN"
+target_marker = NodePath("Markers/m_HallN_from_HallC")
+
+[node name="Door_HallN_HallC" parent="HallN" instance=ExtResource("door")]
+position = Vector2(31, 138)
+verb = "To HallC"
+target_marker = NodePath("Markers/m_HallC_from_HallN")
+
+[node name="Door_HallN_Unit6" parent="HallN" instance=ExtResource("door")]
+position = Vector2(0, -138)
+verb = "To UNIT 6"
+target_marker = NodePath("Markers/m_Unit6_from_HallN")
+
+[node name="Door_Unit6_HallN" parent="Unit6" instance=ExtResource("door")]
+position = Vector2(0, 98)
+verb = "To HallN"
+target_marker = NodePath("Markers/m_HallN_from_Unit6")
+
+[node name="Door_HallN_RecRoom" parent="HallN" instance=ExtResource("door")]
+position = Vector2(43, 0)
+verb = "To COMMON ROOM"
+target_marker = NodePath("Markers/m_RecRoom_from_HallN")
+
+[node name="Door_RecRoom_HallN" parent="RecRoom" instance=ExtResource("door")]
+position = Vector2(-128, 0)
+verb = "To HallN"
+target_marker = NodePath("Markers/m_HallN_from_RecRoom")
+
+[node name="Door_RecRoom_HallC" parent="RecRoom" instance=ExtResource("door")]
+position = Vector2(-116, 98)
+verb = "To HallC"
+target_marker = NodePath("Markers/m_HallC_from_RecRoom")
+
+[node name="Door_HallC_RecRoom" parent="HallC" instance=ExtResource("door")]
+position = Vector2(135, -58)
+verb = "To COMMON ROOM"
+target_marker = NodePath("Markers/m_RecRoom_from_HallC")
+
+[node name="Door_RecRoom_Unit8" parent="RecRoom" instance=ExtResource("door")]
+position = Vector2(40, -98)
+verb = "To UNIT 8"
+target_marker = NodePath("Markers/m_Unit8_from_RecRoom")
+
+[node name="Door_Unit8_RecRoom" parent="Unit8" instance=ExtResource("door")]
+position = Vector2(-40, 108)
+verb = "To COMMON ROOM"
+target_marker = NodePath("Markers/m_RecRoom_from_Unit8")
+
+[node name="Door_Unit5_Unit9" parent="Unit5" instance=ExtResource("door")]
+position = Vector2(0, -98)
+verb = "To UNIT 9"
+target_marker = NodePath("Markers/m_Unit9_from_Unit5")
+required_flag = "has_master_key"
+locked_message = "Unit 9. Sealed. A strip of hazard tape crosses the frame."
+
+[node name="Door_Unit9_Unit5" parent="Unit9" instance=ExtResource("door")]
+position = Vector2(0, 88)
+verb = "To UNIT 5"
+target_marker = NodePath("Markers/m_Unit5_from_Unit9")
+
+[node name="Door_HallC_HallS" parent="HallC" instance=ExtResource("door")]
+position = Vector2(-165, 58)
+verb = "To HallS"
+target_marker = NodePath("Markers/m_HallS_from_HallC")
+
+[node name="Door_HallS_HallC" parent="HallS" instance=ExtResource("door")]
+position = Vector2(165, -58)
+verb = "To HallC"
+target_marker = NodePath("Markers/m_HallC_from_HallS")
+
+[node name="Door_HallS_Bathroom" parent="HallS" instance=ExtResource("door")]
+position = Vector2(-178, 0)
+verb = "To LAVATORY"
+target_marker = NodePath("Markers/m_Bathroom_from_HallS")
+
+[node name="Door_Bathroom_HallS" parent="Bathroom" instance=ExtResource("door")]
+position = Vector2(118, 0)
+verb = "To HallS"
+target_marker = NodePath("Markers/m_HallS_from_Bathroom")
+
+[node name="Door_Bathroom_Closet" parent="Bathroom" instance=ExtResource("door")]
+position = Vector2(-118, 0)
+verb = "To CLOSET"
+target_marker = NodePath("Markers/m_Closet_from_Bathroom")
+
+[node name="Door_Closet_Bathroom" parent="Closet" instance=ExtResource("door")]
+position = Vector2(88, 0)
+verb = "To LAVATORY"
+target_marker = NodePath("Markers/m_Bathroom_from_Closet")
+
+[node name="Door_HallS_Laundry" parent="HallS" instance=ExtResource("door")]
+position = Vector2(178, 0)
+verb = "To LAUNDRY"
+target_marker = NodePath("Markers/m_Laundry_from_HallS")
+
+[node name="Door_Laundry_HallS" parent="Laundry" instance=ExtResource("door")]
+position = Vector2(-118, 0)
+verb = "To HallS"
+target_marker = NodePath("Markers/m_HallS_from_Laundry")
+
+[node name="Door_HallS_Stairwell" parent="HallS" instance=ExtResource("door")]
+position = Vector2(0, 58)
+verb = "To STAIRWELL"
+target_marker = NodePath("Markers/m_Stairwell_from_HallS")
+
+[node name="Door_Stairwell_HallS" parent="Stairwell" instance=ExtResource("door")]
+position = Vector2(0, -108)
+verb = "To HallS"
+target_marker = NodePath("Markers/m_HallS_from_Stairwell")
+
+[node name="Door_Stairwell_RoofAcc" parent="Stairwell" instance=ExtResource("door")]
+position = Vector2(58, 0)
+verb = "To ROOF ACCESS"
+target_marker = NodePath("Markers/m_RoofAcc_from_Stairwell")
+required_flag = "has_master_key"
+locked_message = "Roof access. The padlock is rusted shut. No way up tonight."
+
+[node name="Door_RoofAcc_Stairwell" parent="RoofAcc" instance=ExtResource("door")]
+position = Vector2(-108, 0)
+verb = "To STAIRWELL"
+target_marker = NodePath("Markers/m_Stairwell_from_RoofAcc")
+
+[node name="Door_Stairwell_Lobby" parent="Stairwell" instance=ExtResource("door")]
+position = Vector2(0, 108)
+verb = "To LOBBY"
+target_marker = NodePath("Markers/m_Lobby_from_Stairwell")
+required_flag = "power_restored"
+locked_message = "The stairs down are pitch black and the emergency door is mag-locked. No power, no way down."
+
+[node name="Door_Lobby_Stairwell" parent="Lobby" instance=ExtResource("door")]
+position = Vector2(0, -118)
+verb = "To STAIRWELL"
+target_marker = NodePath("Markers/m_Stairwell_from_Lobby")
+
+[node name="Door_Lobby_Office" parent="Lobby" instance=ExtResource("door")]
+position = Vector2(188, 0)
+verb = "To OFFICE"
+target_marker = NodePath("Markers/m_Office_from_Lobby")
+required_flag = "has_office_key"
+locked_message = "Locked. You need the manager's keys."
+
+[node name="Door_Office_Lobby" parent="Office" instance=ExtResource("door")]
+position = Vector2(-138, 0)
+verb = "To LOBBY"
+target_marker = NodePath("Markers/m_Lobby_from_Office")
+
+[node name="Door_Lobby_Storage" parent="Lobby" instance=ExtResource("door")]
+position = Vector2(-188, 0)
+verb = "To STORAGE"
+target_marker = NodePath("Markers/m_Storage_from_Lobby")
+
+[node name="Door_Storage_Lobby" parent="Storage" instance=ExtResource("door")]
+position = Vector2(138, 0)
+verb = "To LOBBY"
+target_marker = NodePath("Markers/m_Lobby_from_Storage")
+
+[node name="Door_Lobby_Boiler" parent="Lobby" instance=ExtResource("door")]
+position = Vector2(0, 118)
+verb = "To BOILER ROOM"
+target_marker = NodePath("Markers/m_Boiler_from_Lobby")
+
+[node name="Door_Boiler_Lobby" parent="Boiler" instance=ExtResource("door")]
+position = Vector2(0, -98)
+verb = "To LOBBY"
+target_marker = NodePath("Markers/m_Lobby_from_Boiler")
+
+[node name="Door_Office_Records" parent="Office" instance=ExtResource("door")]
+position = Vector2(138, 0)
+verb = "To RECORDS"
+target_marker = NodePath("Markers/m_Records_from_Office")
+required_flag = "has_master_key"
+locked_message = "Records room. Locked from the far side. Someone didn't want these read."
+
+[node name="Door_Records_Office" parent="Records" instance=ExtResource("door")]
+position = Vector2(-138, 0)
+verb = "To OFFICE"
+target_marker = NodePath("Markers/m_Office_from_Records")
+
+[node name="Door_Unit5_GalleryE" parent="Unit5" instance=ExtResource("door")]
+position = Vector2(138, 0)
+verb = "To GalleryE"
+target_marker = NodePath("Markers/m_GalleryE_from_Unit5")
+
+[node name="Door_GalleryE_Unit5" parent="GalleryE" instance=ExtResource("door")]
+position = Vector2(-138, 0)
+verb = "To UNIT 5"
+target_marker = NodePath("Markers/m_Unit5_from_GalleryE")
+
+[node name="Door_Unit4_WardS" parent="Unit4" instance=ExtResource("door")]
+position = Vector2(-128, -76)
+verb = "To WardS"
+target_marker = NodePath("Markers/m_WardS_from_Unit4")
+
+[node name="Door_WardS_Unit4" parent="WardS" instance=ExtResource("door")]
+position = Vector2(138, 90)
+verb = "To UNIT 4"
+target_marker = NodePath("Markers/m_Unit4_from_WardS")
+
+[node name="Door_Boiler_AtriumN" parent="Boiler" instance=ExtResource("door")]
+position = Vector2(0, 98)
+verb = "To AtriumN"
+target_marker = NodePath("Markers/m_AtriumN_from_Boiler")
+
+[node name="Door_AtriumN_Boiler" parent="AtriumN" instance=ExtResource("door")]
+position = Vector2(0, -98)
+verb = "To BOILER ROOM"
+target_marker = NodePath("Markers/m_Boiler_from_AtriumN")
+
+[node name="Bed" parent="." instance=ExtResource("bed")]
+position = Vector2(-1350, -80)
+advance_flag = "act1_climax"
+next_scene = "res://scenes/levels/Act2.tscn"
+
+[node name="Mem_Unit7_photograph" parent="." instance=ExtResource("memory")]
+position = Vector2(-1150, -80)
+fragment = ExtResource("frag_photograph")
+verb = "The photograph"
+
+[node name="Mem_Unit7_keyring" parent="." instance=ExtResource("memory")]
+position = Vector2(-1140, 80)
+fragment = ExtResource("frag_keyring")
+verb = "Examine keys"
+
+[node name="Read_Unit7_100_85" parent="." instance=ExtResource("read")]
+position = Vector2(-1350, 85)
+verb = "The wall"
+title = "Crayon on the Wall"
+body = "Low on the wall, a child's crayon drawing half-scrubbed away: a house, a mother, a girl, a grey rabbit with one ear. You can't look at it for long."
+
+[node name="Read_HallW_120_30" parent="." instance=ExtResource("read")]
+position = Vector2(-680, 30)
+verb = "Directory"
+title = "Floor Directory"
+body = "A cracked glass directory. UNITS 3-9, LAVATORY, LAUNDRY. Half the little name-slots are empty. Yours isn't listed at all."
+
+[node name="Battery_HallC_400_30" parent="." instance=ExtResource("battery")]
+position = Vector2(-235, 30)
+
+[node name="Read_HallC_280_35" parent="." instance=ExtResource("read")]
+position = Vector2(-115, 35)
+verb = "Water stain"
+title = "Water Stain"
+body = "A brown bloom spreads across the ceiling, shaped — if you stare — like a small hand pressed flat."
+
+[node name="Battery_HallC_430_30" parent="." instance=ExtResource("battery")]
+position = Vector2(595, -30)
+
+[node name="Battery_Lobby_60_60" parent="." instance=ExtResource("battery")]
+position = Vector2(-60, 960)
+
+[node name="NPC_Unit4" parent="." instance=ExtResource("npc")]
+position = Vector2(-540, -260)
+speaker = "The Tenant"
+verb = "Speak"
+portrait_side = "right"
+lines = PackedStringArray("The figure by the window doesn't turn. Its edges are burnt, but its voice is almost gentle.", "\"You're the manager. I know your walk. I heard it on the stairs a hundred times.\"", "\"I'm Devon. Unit six. I wrote to you — three times. The smoke alarm in the hall was dead. I asked you to fix it.\"", "\"You signed a paper that said you had. I kept my copy. Tenants always keep copies.\"", "\"I wasn't even the one who needed it. It was for her. The little girl in seven. Her mother worked nights.\"", "It presses something into your hand: a folded complaint slip, your signature at the bottom.")
+repeat_line = "\"...the alarm never came. It never came.\""
+use_truth_bands = true
+lines_denial = PackedStringArray("Devon is still at the window, watching a street that burned years ago.", "\"You tell yourself it was one letter. One little slip of paper.\"", "\"I counted the exits every night after that. Habit. A dead alarm makes you count things.\"")
+lines_neutral = PackedStringArray("He turns his head slightly. The burnt side catches the light.", "\"You're remembering now. Good. It's lonely being the only one who does.\"", "\"I got out, you know. I was on the stairs. I heard her knocking. I went back up.\"")
+lines_acceptance = PackedStringArray("Devon looks almost solid now, almost a man again.", "\"You could have opened that door. You had keys to every door in the building.\"", "\"I couldn't. The handle was already too hot. But you — you were right there.\"", "\"I'm not angry anymore. I'm just tired. Finish it. Let her out, if you still can.\"")
+after_action = "grant_memory"
+grant_fragment = ExtResource("frag_complaint")
+body_color = Color(0.3, 0.24, 0.22, 1)
+body_height = 30.0
+art_key = "char_devon"
+
+[node name="Read_Unit4_70_40" parent="." instance=ExtResource("read")]
+position = Vector2(-670, -340)
+verb = "Old calendar"
+title = "Calendar (clue 3/3)"
+body = "A calendar frozen on the month of the fire. The 9th is circled twice, hard, in red — an inspection that was signed off but never happened. No note says why."
+grants_clue_id = "ledger_c"
+grants_clue_value = "9"
+
+[node name="Tenant_Boiler" parent="." instance=ExtResource("tenant")]
+position = Vector2(60, 1240)
+
+[node name="Hide_Boiler_70_40" parent="." instance=ExtResource("hide")]
+position = Vector2(-70, 1160)
+
+[node name="Battery_HallN_20_90" parent="." instance=ExtResource("battery")]
+position = Vector2(-20, -210)
+
+[node name="Item_HallN_20_90" parent="." instance=ExtResource("item")]
+position = Vector2(20, -390)
+verb = "Take spare battery"
+sets_flag = "found_tape_battery"
+take_message = "A spare battery. Might fit an old tape player."
+
+[node name="Tenant_RecRoom" parent="." instance=ExtResource("tenant")]
+position = Vector2(340, -280)
+
+[node name="Hide_RecRoom_90_55" parent="." instance=ExtResource("hide")]
+position = Vector2(210, -245)
+
+[node name="Mem_RecRoom_common_room" parent="." instance=ExtResource("memory")]
+position = Vector2(205, -355)
+fragment = ExtResource("frag_common_room")
+verb = "The old piano"
+
+[node name="Read_RecRoom_95_55" parent="." instance=ExtResource("read")]
+position = Vector2(395, -355)
+verb = "Activity board"
+title = "Activity Board"
+body = "A cork board of faded sign-up sheets. 'FRIDAY MOVIE NIGHT.' 'KIDS' CHOIR — TUES 4PM.' 'HEAT'S OUT AGAIN — WHO DO WE CALL??' The last one is unsigned. Nobody called. The room went cold, then quiet."
+
+[node name="Read_RecRoom_95_55" parent="." instance=ExtResource("read")]
+position = Vector2(395, -245)
+verb = "Dead television"
+title = "The Television"
+body = "An old TV, unplugged, yet the screen holds a faint grey glow. If you watch long enough, you can almost see a newsreader mouthing a date and a street name you know too well."
+
+[node name="NPC_Unit6" parent="." instance=ExtResource("npc")]
+position = Vector2(-100, -525)
+speaker = "The Little One"
+verb = "Talk to her"
+portrait_side = "left"
+lines = PackedStringArray("A small girl sits cross-legged on the floor, laying out cards face-down. She doesn't look up, but she knows you're there.", "\"You're the fixing man. You fix the lights and the sinks and the loud pipes.\"", "\"Do you want to play? Mama's at work. She works nights. She'll be back soon.\"", "\"It's a matching game. You have to remember where things are. I'm the best at remembering.\"", "She hums a little tune while she deals — low, low, high... 'There's a box downstairs that plays it. But it's broken. You could fix it. You fix things.'")
+repeat_line = "\"Play again? You always want to play instead of remember.\""
+sets_flag_on_talk = "heard_song"
+use_truth_bands = true
+lines_denial = PackedStringArray("She's laid the cards out again, waiting.", "\"You keep saying you don't know me. But you do. You know my door number.\"", "\"It's okay if you forgot. Grown-ups forget the important things first. Mama said that.\"")
+lines_neutral = PackedStringArray("She looks at you a little longer this time, head tilted.", "\"You're starting to remember. I can tell. Your face does a sad thing.\"", "\"Mama's late. She's really late now. Do you know when she's coming?\"")
+lines_acceptance = PackedStringArray("She isn't playing with the cards anymore. She's just holding the grey rabbit, watching you.", "\"You DO remember. You remember the night the hall got hot.\"", "\"I knocked on your door. I knocked and knocked. Number seven. You were right there.\"", "\"...It's okay. I'm not scared of you. I just wanted someone to stay.\"")
+after_action = "launch_cards"
+cards_reward_flag = "mia_cards_won"
+cards_reward_fragment = ExtResource("frag_childs_drawing")
+cards_pairs = 4
+cards_intro = "Turn them over. Find the pairs, like me!"
+body_color = Color(0.62, 0.55, 0.7, 1)
+body_height = 13.0
+art_key = "char_mia"
+anim_sheet_key = "char_mia_sheet"
+
+[node name="Item_Unit6_100_55" parent="." instance=ExtResource("item")]
+position = Vector2(100, -635)
+verb = "Take cassette"
+sets_flag = "found_cassette"
+take_message = "A dusty cassette, labelled in ballpoint: 'do not erase'."
+
+[node name="Gated_Unit6_tape" parent="." instance=ExtResource("gated")]
+position = Vector2(100, -525)
+fragment = ExtResource("frag_tape")
+verb = "Play the tape"
+required_flags = Array[String](["found_cassette", "found_tape_battery"])
+locked_message = "The tape player is dead, and there's no cassette in it. You need a working cassette and a battery."
+
+[node name="Read_Unit8_110_75" parent="." instance=ExtResource("read")]
+position = Vector2(230, -655)
+verb = "Look closer"
+title = "Something Is Wrong"
+body = "This unit should be empty. But someone arranged chairs in a circle, as if for a meeting no one came to. One of them is moving."
+
+[node name="Chair_Unit8" parent="." instance=ExtResource("chair")]
+position = Vector2(360, -550)
+
+[node name="Mem_Unit5_hollis_recipe" parent="." instance=ExtResource("memory")]
+position = Vector2(1100, 70)
+fragment = ExtResource("frag_hollis_recipe")
+verb = "A recipe card"
+
+[node name="Read_Unit5_100_60" parent="." instance=ExtResource("read")]
+position = Vector2(900, -60)
+verb = "Unfinished knitting"
+title = "Unfinished Knitting"
+body = "A half-finished scarf, needles still in it. Grey wool. Someone meant to come back to it."
+
+[node name="Hide_HallS_120_40" parent="." instance=ExtResource("hide")]
+position = Vector2(-120, 360)
+
+[node name="Tenant_HallS" parent="." instance=ExtResource("tenant")]
+position = Vector2(60, 320)
+
+[node name="Hide_HallS_120_40" parent="." instance=ExtResource("hide")]
+position = Vector2(120, 360)
+
+[node name="Read_Bathroom_70_40" parent="." instance=ExtResource("read")]
+position = Vector2(-450, 280)
+verb = "Cracked mirror"
+title = "Cracked Mirror"
+body = "The mirror is cracked in a spiderweb. In every shard your face is turned slightly away, as if none of them want to look at you."
+
+[node name="Read_Laundry_70_40" parent="." instance=ExtResource("read")]
+position = Vector2(450, 360)
+verb = "Machine drum"
+title = "The Machine"
+body = "A washing machine still half-full of grey water. Something small and soft turns over inside. You decide not to open it."
+
+[node name="Battery_Laundry_70_50" parent="." instance=ExtResource("battery")]
+position = Vector2(310, 370)
+
+[node name="Item_Closet_40_30" parent="." instance=ExtResource("item")]
+position = Vector2(-740, 290)
+verb = "Take the fuse"
+sets_flag = "fuse_3"
+take_message = "The last fuse, wrapped in a rag on a shelf. Three now."
+
+[node name="Read_Closet_40_40" parent="." instance=ExtResource("read")]
+position = Vector2(-660, 360)
+verb = "Meter labels"
+title = "Fuse Panel Note"
+body = "A maintenance scrawl by the meters: 'BREAKER FEEDS STAIRWELL + LOBBY. THREE FUSES. DON'T LEAVE IT DARK AGAIN.'"
+
+[node name="Read_Lobby_60_60" parent="." instance=ExtResource("read")]
+position = Vector2(60, 960)
+verb = "Check the clocks"
+title = "The Clocks"
+body = "A stack of residents' clocks on the landing, waiting for repair. Every one stopped at 3:47. Even the ones with dead batteries."
+
+[node name="FuseBox_Stairwell" parent="." instance=ExtResource("fuse")]
+position = Vector2(-40, 640)
+done_flag = "power_restored"
+reveal_flag = "found_fuse_box"
+required_fuses = Array[String](["fuse_1", "fuse_2", "fuse_3"])
+
+[node name="Read_Lobby_150_70" parent="." instance=ExtResource("read")]
+position = Vector2(-150, 970)
+verb = "The mailboxes"
+title = "The Mailboxes"
+body = "A wall of little brass doors, most hanging open and empty. One is still locked — 7. Uncollected mail pokes out: a child's drawing, folded small, addressed in crayon to 'THE MANAGER.'"
+
+[node name="Match_Lobby" parent="." instance=ExtResource("match")]
+position = Vector2(-55, 860)
+verb = "Sort the mail"
+solve_flag = "pz05_solved"
+solve_message = "The names slot into place. Behind the boxes, a maintenance key falls out — and a memory with it."
+
+[node name="Read_Lobby_150_70" parent="." instance=ExtResource("read")]
+position = Vector2(150, 830)
+verb = "Notice board"
+title = "Notice Board"
+body = "Yellowed notices. 'RENT DUE.' 'NO SMOKING IN HALLS.' And one low, in a child's hand: 'LOST RABBIT. HIS NAME IS MR EARS. PLEASE.'"
+
+[node name="Song_Lobby" parent="." instance=ExtResource("song")]
+position = Vector2(60, 860)
+verb = "The music box"
+solution = Array[int]([0, 0, 2, 1, 2, 3])
+solve_flag = "pz07_solved"
+reveal_flag = "heard_song"
+reward_fragment = ExtResource("frag_mailbox_letters")
+
+[node name="Read_Lobby_150_55" parent="." instance=ExtResource("read")]
+position = Vector2(150, 955)
+verb = "Old portrait"
+title = "Ezra Marlowe"
+body = "The founder's portrait, varnish cracked. However you stand, his painted eyes have already decided what you are."
+
+[node name="RecordsCabinet" parent="." instance=ExtResource("lock")]
+position = Vector2(-430, 840)
+verb = "Locked records cabinet"
+code_from_clues = Array[String](["ledger_a", "ledger_b", "ledger_c"])
+hint = "Three digits. The building keeps its debts in three places."
+open_flag = "pz08_solved"
+reveal_flag = "found_records_cabinet"
+memory_on_unlock = ExtResource("frag_insurance_form")
+
+[node name="Battery_Storage_90_60" parent="." instance=ExtResource("battery")]
+position = Vector2(-430, 960)
+
+[node name="Hide_Storage_90_60" parent="." instance=ExtResource("hide")]
+position = Vector2(-610, 960)
+
+[node name="Read_Storage_90_60" parent="." instance=ExtResource("read")]
+position = Vector2(-610, 840)
+verb = "Water-damaged invoice"
+title = "Invoice (ledger clue 1/3)"
+body = "A soaked repair invoice. Most of it is illegible, but a stamped job number survives: LOT 5. You have the feeling the number matters."
+grants_clue_id = "ledger_a"
+grants_clue_value = "5"
+
+[node name="Safe_Office" parent="." instance=ExtResource("lock")]
+position = Vector2(610, 960)
+verb = "The safe"
+code = "0347"
+hint = "Four digits. The time everything stopped."
+open_flag = "safe_opened"
+memory_on_unlock = ExtResource("frag_envelope")
+
+[node name="Mem_Office_rent_ledger" parent="." instance=ExtResource("memory")]
+position = Vector2(430, 960)
+fragment = ExtResource("frag_rent_ledger")
+verb = "Read ledger"
+
+[node name="Read_Office_30_70" parent="." instance=ExtResource("read")]
+position = Vector2(490, 830)
+verb = "Debt column"
+title = "Ledger Margin (clue 2/3)"
+body = "In the office ledger's margin, one figure is underlined again and again until the pen tore through: the number 2. Beside it, in your own hand: 'this one I can't pay back.'"
+grants_clue_id = "ledger_b"
+grants_clue_value = "2"
+
+[node name="Read_Office_0_70" parent="." instance=ExtResource("read")]
+position = Vector2(520, 830)
+verb = "Sticky note"
+title = "Sticky Note"
+body = "A note in your own hand: 'Safe code = the time it happened.' Every clock agrees on that time. 3:47."
+
+[node name="Read_Boiler_60_50" parent="." instance=ExtResource("read")]
+position = Vector2(-60, 1250)
+verb = "The furnace"
+title = "The Furnace"
+body = "The old boiler ticks as if still hot. Scratched into the soot on its door, a single word: WHY."
+
+[node name="Tenant_GalleryN" parent="." instance=ExtResource("tenant")]
+position = Vector2(1380, -280)
+
+[node name="Hide_GalleryN_0_60" parent="." instance=ExtResource("hide")]
+position = Vector2(1380, -180)
+
+[node name="Read_Gallery_90_70" parent="." instance=ExtResource("read")]
+position = Vector2(1290, 70)
+verb = "Faded photographs"
+title = "The Gallery Wall"
+body = "Rows of resident portraits, faces bleached to blanks by the fire's light. One frame is empty. The little brass plate beneath reads only: UNIT 7."
+
+[node name="Item_Gallery_100_70" parent="." instance=ExtResource("item")]
+position = Vector2(1280, -70)
+verb = "Take the fuse"
+sets_flag = "fuse_1"
+take_message = "A ceramic fuse, still warm. One of three the panel is missing."
+
+[node name="Battery_GalleryE_90_0" parent="." instance=ExtResource("battery")]
+position = Vector2(1770, 0)
+
+[node name="NPC_GalleryE" parent="." instance=ExtResource("npc")]
+position = Vector2(1620, 70)
+speaker = "A Pacing Man"
+verb = "Speak"
+portrait_side = "right"
+lines = PackedStringArray("A grey man walks the same short line, over and over, never reaching the wall.", "\"I always go DOWN when it starts. Down to the lobby, out the front. That's the rule.\"", "\"But the stairs keep bringing me back up. Every time. Up, and up.\"", "He doesn't look at you. \"Down. You have to go down. Everyone forgets that.\"")
+repeat_line = "He keeps pacing the same three steps, back and forth."
+after_action = "none"
+body_color = Color(0.34, 0.3, 0.28, 1)
+body_height = 30.0
+art_key = "char_npc_generic"
+
+[node name="Tenant_Atrium" parent="." instance=ExtResource("tenant")]
+position = Vector2(0, 1650)
+
+[node name="Hide_AtriumW_70_0" parent="." instance=ExtResource("hide")]
+position = Vector2(-350, 1650)
+
+[node name="Battery_AtriumE_70_0" parent="." instance=ExtResource("battery")]
+position = Vector2(350, 1650)
+
+[node name="Read_AtriumS_0_70" parent="." instance=ExtResource("read")]
+position = Vector2(0, 1940)
+verb = "Dry fountain"
+title = "The Atrium Fountain"
+body = "A cracked stone fountain, long dry. Coins still glint at the bottom — wishes no one came back to collect. A child's rain boot sits on the rim."
+
+[node name="NPC_AtriumN" parent="." instance=ExtResource("npc")]
+position = Vector2(0, 1390)
+speaker = "The Old Woman"
+verb = "Speak"
+portrait_side = "right"
+lines = PackedStringArray("An old woman sits knitting a scarf that never grows longer. Grey wool.", "\"You feel it too, don't you? Some rooms are colder than others.\"", "\"The important places are always warm. The kitchen. The mailboxes. Where people waited.\"", "\"Cold rooms are just walls pretending. Don't waste your feet on them.\"")
+repeat_line = "\"Warm rooms, dear. Follow the warm rooms.\""
+after_action = "none"
+body_color = Color(0.4, 0.38, 0.42, 1)
+body_height = 24.0
+art_key = "char_npc_generic"
+
+[node name="Battery_WardW_0_60" parent="." instance=ExtResource("battery")]
+position = Vector2(-1550, -560)
+
+[node name="Item_WardW_80_60" parent="." instance=ExtResource("item")]
+position = Vector2(-1470, -680)
+verb = "Take the fuse"
+sets_flag = "fuse_2"
+take_message = "A second ceramic fuse, tucked behind a supply cart."
+
+[node name="Tenant_Ward" parent="." instance=ExtResource("tenant")]
+position = Vector2(-1250, -560)
+
+[node name="Read_WardE_0_60" parent="." instance=ExtResource("read")]
+position = Vector2(-950, -680)
+verb = "Peeling wallpaper"
+title = "Under the Wallpaper"
+body = "The wallpaper has peeled back on itself. Beneath it, another layer, and another — each printed with the same nursery pattern of little grey rabbits."
+
+[node name="NPC_WardS" parent="." instance=ExtResource("npc")]
+position = Vector2(-1250, -320)
+speaker = "A Boy at the Wall"
+verb = "Speak"
+portrait_side = "left"
+lines = PackedStringArray("A boy stands facing the corner, counting under his breath.", "\"We used to play hide and seek. I was the best. Nobody ever found me.\"", "\"The good spots are where the grown-ups don't look. High up, or behind the warm pipes.\"", "\"...but she hid too good once. In seven. And nobody found her in time.\"")
+repeat_line = "\"...seven. I always stop at seven.\""
+after_action = "none"
+body_color = Color(0.5, 0.52, 0.58, 1)
+body_height = 16.0
+art_key = "char_npc_generic"
+
+[node name="Obs_Unit7_30_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-1220, 40)
+box_size = Vector2(60, 30)
+label_text = "a bed frame"
+
+[node name="Obs_Unit7_60_50" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-1310, 50)
+box_size = Vector2(40, 40)
+label_text = "a wardrobe"
+
+[node name="Obs_Unit5_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(1060, 40)
+box_size = Vector2(70, 30)
+label_text = "a dining table"
+
+[node name="Obs_Unit5_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(940, -40)
+box_size = Vector2(40, 40)
+label_text = "a cabinet"
+
+[node name="Obs_Unit6_0_55" parent="." instance=ExtResource("obstacle")]
+position = Vector2(0, -635)
+box_size = Vector2(70, 30)
+label_text = "a piano"
+
+[node name="Obs_Unit6_80_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-80, -620)
+box_size = Vector2(40, 40)
+label_text = "a bookshelf"
+
+[node name="Obs_Unit8_70_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(410, -620)
+box_size = Vector2(40, 40)
+label_text = "a stack of chairs"
+
+[node name="Obs_Unit8_70_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(270, -540)
+box_size = Vector2(40, 40)
+label_text = "a covered mirror"
+
+[node name="Obs_HallC_0_0" parent="." instance=ExtResource("obstacle")]
+position = Vector2(165, 0)
+box_size = Vector2(40, 40)
+label_text = "a support pillar"
+
+[node name="Obs_HallC_300_30" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-135, -30)
+box_size = Vector2(40, 40)
+label_text = "a stacked chairs"
+
+[node name="Obs_RecRoom_0_0" parent="." instance=ExtResource("obstacle")]
+position = Vector2(300, -300)
+box_size = Vector2(60, 30)
+label_text = "a ping-pong table"
+
+[node name="Obs_RecRoom_30_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(330, -240)
+box_size = Vector2(40, 30)
+label_text = "a sagging couch"
+
+[node name="Obs_Lobby_110_0" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-110, 900)
+box_size = Vector2(40, 60)
+label_text = "the front desk"
+
+[node name="Obs_Lobby_110_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(110, 940)
+box_size = Vector2(60, 30)
+label_text = "a waiting bench"
+
+[node name="Obs_Office_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(580, 860)
+box_size = Vector2(70, 30)
+label_text = "a heavy desk"
+
+[node name="Obs_Office_90_50" parent="." instance=ExtResource("obstacle")]
+position = Vector2(430, 850)
+box_size = Vector2(40, 40)
+label_text = "a filing cabinet"
+
+[node name="Obs_Storage_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-460, 940)
+box_size = Vector2(50, 50)
+label_text = "stacked boxes"
+
+[node name="Obs_Storage_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-580, 860)
+box_size = Vector2(50, 40)
+label_text = "a broken locker"
+
+[node name="Obs_Bathroom_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-320, 360)
+box_size = Vector2(50, 30)
+label_text = "a row of sinks"
+
+[node name="Obs_Laundry_60_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(320, 280)
+box_size = Vector2(60, 40)
+label_text = "washing machines"
+
+[node name="Obs_Unit4_60_45" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-660, -255)
+box_size = Vector2(50, 30)
+label_text = "a sofa"
+
+[node name="Obs_Unit5_0_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(1000, 60)
+box_size = Vector2(40, 30)
+label_text = "an armchair"
+
+[node name="Obs_Boiler_70_40" parent="." instance=ExtResource("obstacle")]
+position = Vector2(70, 1160)
+box_size = Vector2(50, 50)
+label_text = "the boiler tank"
+
+[node name="Obs_Records_0_0" parent="." instance=ExtResource("obstacle")]
+position = Vector2(900, 900)
+box_size = Vector2(60, 60)
+label_text = "toppled shelves"
+
+[node name="Obs_RoofAcc_0_0" parent="." instance=ExtResource("obstacle")]
+position = Vector2(320, 620)
+box_size = Vector2(40, 50)
+label_text = "a locked ladder"
+
+[node name="Obs_Unit9_0_45" parent="." instance=ExtResource("obstacle")]
+position = Vector2(1000, -345)
+box_size = Vector2(50, 30)
+label_text = "a stripped bed"
+
+[node name="Obs_Gallery_90_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(1470, -60)
+box_size = Vector2(40, 40)
+label_text = "a display case"
+
+[node name="Obs_GalleryN_70_0" parent="." instance=ExtResource("obstacle")]
+position = Vector2(1450, -240)
+box_size = Vector2(40, 60)
+label_text = "velvet rope stands"
+
+[node name="Obs_GalleryE_0_70" parent="." instance=ExtResource("obstacle")]
+position = Vector2(1680, -70)
+box_size = Vector2(70, 30)
+label_text = "a long bench"
+
+[node name="Obs_Atrium_0_70" parent="." instance=ExtResource("obstacle")]
+position = Vector2(0, 1580)
+box_size = Vector2(60, 30)
+label_text = "the dry fountain"
+
+[node name="Obs_AtriumW_0_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-280, 1590)
+box_size = Vector2(50, 30)
+label_text = "planters"
+
+[node name="Obs_AtriumE_60_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(220, 1590)
+box_size = Vector2(30, 30)
+label_text = "a potted fern"
+
+[node name="Obs_Ward_70_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-1180, -680)
+box_size = Vector2(40, 40)
+label_text = "an overturned gurney"
+
+[node name="Obs_WardW_70_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-1620, -680)
+box_size = Vector2(40, 40)
+label_text = "a supply cart"
+
+[node name="Obs_WardE_70_60" parent="." instance=ExtResource("obstacle")]
+position = Vector2(-1020, -560)
+box_size = Vector2(40, 40)
+label_text = "a folded screen"
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="m_Unit7_from_HallW" type="Marker2D" parent="Markers"]
+position = Vector2(-1140, 0)
+
+[node name="m_HallW_from_Unit7" type="Marker2D" parent="Markers"]
+position = Vector2(-1050, 0)
+
+[node name="m_HallW_from_HallC" type="Marker2D" parent="Markers"]
+position = Vector2(-550, 0)
+
+[node name="m_HallC_from_HallW" type="Marker2D" parent="Markers"]
+position = Vector2(-380, 0)
+
+[node name="m_HallC_from_Unit5" type="Marker2D" parent="Markers"]
+position = Vector2(710, 0)
+
+[node name="m_Unit5_from_HallC" type="Marker2D" parent="Markers"]
+position = Vector2(890, 0)
+
+[node name="m_HallW_from_Unit4" type="Marker2D" parent="Markers"]
+position = Vector2(-600, -25)
+
+[node name="m_Unit4_from_HallW" type="Marker2D" parent="Markers"]
+position = Vector2(-716, -240)
+
+[node name="m_Unit4_from_Unit3" type="Marker2D" parent="Markers"]
+position = Vector2(-600, -360)
+
+[node name="m_Unit3_from_Unit4" type="Marker2D" parent="Markers"]
+position = Vector2(-600, -520)
+
+[node name="m_HallC_from_HallN" type="Marker2D" parent="Markers"]
+position = Vector2(0, -30)
+
+[node name="m_HallN_from_HallC" type="Marker2D" parent="Markers"]
+position = Vector2(31, -190)
+
+[node name="m_HallN_from_Unit6" type="Marker2D" parent="Markers"]
+position = Vector2(0, -410)
+
+[node name="m_Unit6_from_HallN" type="Marker2D" parent="Markers"]
+position = Vector2(0, -510)
+
+[node name="m_HallN_from_RecRoom" type="Marker2D" parent="Markers"]
+position = Vector2(15, -300)
+
+[node name="m_RecRoom_from_HallN" type="Marker2D" parent="Markers"]
+position = Vector2(200, -300)
+
+[node name="m_RecRoom_from_HallC" type="Marker2D" parent="Markers"]
+position = Vector2(184, -230)
+
+[node name="m_HallC_from_RecRoom" type="Marker2D" parent="Markers"]
+position = Vector2(300, -30)
+
+[node name="m_RecRoom_from_Unit8" type="Marker2D" parent="Markers"]
+position = Vector2(340, -370)
+
+[node name="m_Unit8_from_RecRoom" type="Marker2D" parent="Markers"]
+position = Vector2(300, -500)
+
+[node name="m_Unit5_from_Unit9" type="Marker2D" parent="Markers"]
+position = Vector2(1000, -70)
+
+[node name="m_Unit9_from_Unit5" type="Marker2D" parent="Markers"]
+position = Vector2(1000, -240)
+
+[node name="m_HallC_from_HallS" type="Marker2D" parent="Markers"]
+position = Vector2(0, 30)
+
+[node name="m_HallS_from_HallC" type="Marker2D" parent="Markers"]
+position = Vector2(165, 290)
+
+[node name="m_HallS_from_Bathroom" type="Marker2D" parent="Markers"]
+position = Vector2(-150, 320)
+
+[node name="m_Bathroom_from_HallS" type="Marker2D" parent="Markers"]
+position = Vector2(-290, 320)
+
+[node name="m_Bathroom_from_Closet" type="Marker2D" parent="Markers"]
+position = Vector2(-470, 320)
+
+[node name="m_Closet_from_Bathroom" type="Marker2D" parent="Markers"]
+position = Vector2(-640, 320)
+
+[node name="m_HallS_from_Laundry" type="Marker2D" parent="Markers"]
+position = Vector2(150, 320)
+
+[node name="m_Laundry_from_HallS" type="Marker2D" parent="Markers"]
+position = Vector2(290, 320)
+
+[node name="m_HallS_from_Stairwell" type="Marker2D" parent="Markers"]
+position = Vector2(0, 350)
+
+[node name="m_Stairwell_from_HallS" type="Marker2D" parent="Markers"]
+position = Vector2(0, 540)
+
+[node name="m_Stairwell_from_RoofAcc" type="Marker2D" parent="Markers"]
+position = Vector2(30, 620)
+
+[node name="m_RoofAcc_from_Stairwell" type="Marker2D" parent="Markers"]
+position = Vector2(240, 620)
+
+[node name="m_Stairwell_from_Lobby" type="Marker2D" parent="Markers"]
+position = Vector2(0, 700)
+
+[node name="m_Lobby_from_Stairwell" type="Marker2D" parent="Markers"]
+position = Vector2(0, 810)
+
+[node name="m_Lobby_from_Office" type="Marker2D" parent="Markers"]
+position = Vector2(160, 900)
+
+[node name="m_Office_from_Lobby" type="Marker2D" parent="Markers"]
+position = Vector2(410, 900)
+
+[node name="m_Lobby_from_Storage" type="Marker2D" parent="Markers"]
+position = Vector2(-160, 900)
+
+[node name="m_Storage_from_Lobby" type="Marker2D" parent="Markers"]
+position = Vector2(-410, 900)
+
+[node name="m_Lobby_from_Boiler" type="Marker2D" parent="Markers"]
+position = Vector2(0, 990)
+
+[node name="m_Boiler_from_Lobby" type="Marker2D" parent="Markers"]
+position = Vector2(0, 1130)
+
+[node name="m_Office_from_Records" type="Marker2D" parent="Markers"]
+position = Vector2(630, 900)
+
+[node name="m_Records_from_Office" type="Marker2D" parent="Markers"]
+position = Vector2(790, 900)
+
+[node name="m_Unit5_from_GalleryE" type="Marker2D" parent="Markers"]
+position = Vector2(1110, 0)
+
+[node name="m_GalleryE_from_Unit5" type="Marker2D" parent="Markers"]
+position = Vector2(1570, 0)
+
+[node name="m_Unit4_from_WardS" type="Marker2D" parent="Markers"]
+position = Vector2(-700, -376)
+
+[node name="m_WardS_from_Unit4" type="Marker2D" parent="Markers"]
+position = Vector2(-1140, -300)
+
+[node name="m_Boiler_from_AtriumN" type="Marker2D" parent="Markers"]
+position = Vector2(0, 1270)
+
+[node name="m_AtriumN_from_Boiler" type="Marker2D" parent="Markers"]
+position = Vector2(0, 1360)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(-1250, 0)
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

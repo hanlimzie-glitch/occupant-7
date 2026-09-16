@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "report"
+title = "The Report"
+flashback_text = "The inspection report. PASSED, in your handwriting. The sprinkler system: 'fully operational.' It had been dead for a year and you knew it."
+accept_text = "I certified a lie. People trusted that paper."
+deny_text = "The form was a formality. Nobody actually reads them."
+truth_weight = 20
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 0

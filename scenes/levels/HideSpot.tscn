@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/HideSpot.gd" id="1_hide"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hide"]
+size = Vector2(16, 16)
+
+[node name="HideSpot" type="Area2D"]
+script = ExtResource("1_hide")
+
+[node name="Sprite" type="Polygon2D" parent="."]
+color = Color(0.290196, 0.203922, 0.152941, 1)
+polygon = PackedVector2Array(-8, -10, 8, -10, 8, 10, -8, 10)
+
+[node name="Door" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.113725, 0.086275, 1)
+polygon = PackedVector2Array(-1, -9, 1, -9, 1, 9, -1, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hide")

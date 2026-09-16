@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "complaint"
+title = "The Complaint"
+flashback_text = "A tenant's letter, dated weeks before the fire. 'The smoke alarm in the hall hasn't worked for months. Please. I have a child.' You filed it under nothing."
+accept_text = "She warned me. I ignored it."
+deny_text = "One letter. There were always letters."
+truth_weight = 14
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1

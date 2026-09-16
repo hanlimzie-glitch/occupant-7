@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "tape"
+title = "The Tape"
+flashback_text = "Devon's cassette. Static, then the fire alarm that never rang. A child crying through a door. Footsteps — yours — walking away from the sound."
+accept_text = "That's me on the tape. Walking away."
+deny_text = "Tape distorts. That could be anyone's footsteps."
+truth_weight = 16
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 0

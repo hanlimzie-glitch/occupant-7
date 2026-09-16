@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "photograph"
+title = "The Photograph"
+flashback_text = "A family photo, half-burned. A woman. A little girl holding a rabbit. Unit 7. You know their faces. You have always known their faces."
+accept_text = "I knew them. I let them down."
+deny_text = "Just tenants. I barely knew them."
+truth_weight = 12
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 1

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/LevelState.gd" id="1_state"]
+
+[resource]
+script = ExtResource("1_state")
+id = "acceptance"
+label = "The building settles"
+ambient_color = Color(0.22, 0.22, 0.26, 1)
+room_variant = "default"
+entity_aggression = 0.6
+entities_passive = true
+whisper = "The corridors make sense now. The way is clearer."

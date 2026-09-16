@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/main/MemoryRoom.gd" id="1_room"]
+
+[node name="MemoryRoom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_room")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.03, 0.04, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="Panel" parent="Center"]
+custom_minimum_size = Vector2(260, 150)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="Center/Panel/VBox"]
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.764706, 0.780392, 0.811765, 1)
+text = "MEMORY ROOM"
+
+[node name="Count" type="Label" parent="Center/Panel/VBox"]
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.498039, 0.705882, 0.788235, 1)
+text = "0 / 0 memories reclaimed"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/VBox"]
+size_flags_vertical = 3
+
+[node name="List" type="VBoxContainer" parent="Center/Panel/VBox/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Back" type="Button" parent="Center/Panel/VBox"]
+theme_override_font_sizes/font_size = 8
+text = "Return to Menu"

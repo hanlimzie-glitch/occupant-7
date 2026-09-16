@@ -1,0 +1,99 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/Level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/levels/SampleInteractable.tscn" id="4_prop"]
+[ext_resource type="PackedScene" path="res://scenes/levels/BatteryPickup.tscn" id="5_battery"]
+[ext_resource type="PackedScene" path="res://scenes/levels/HideSpot.tscn" id="6_hide"]
+[ext_resource type="PackedScene" path="res://scenes/entities/tenant/Tenant.tscn" id="7_tenant"]
+[ext_resource type="PackedScene" path="res://scenes/levels/MemoryObject.tscn" id="8_memory"]
+[ext_resource type="Resource" path="res://data/memories/mem_photograph.tres" id="9_memphoto"]
+[ext_resource type="Resource" path="res://data/memories/mem_envelope.tres" id="10_memenv"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Bed.tscn" id="11_bed"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_h"]
+size = Vector2(320, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_v"]
+size = Vector2(8, 200)
+
+[node name="TestRoom" type="Node2D"]
+script = ExtResource("1_level")
+respawn_point = NodePath("Bed")
+darkness_path = NodePath("Darkness")
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.16, 0.17, 0.2, 1)
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.14902, 0.180392, 0.192157, 1)
+polygon = PackedVector2Array(-156, -96, 156, -96, 156, 96, -156, 96)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -100)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-160, 0)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 0)
+shape = SubResource("RectangleShape2D_wall_v")
+
+[node name="WallVisualTop" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.180392, 0.2, 1)
+polygon = PackedVector2Array(-160, -100, 160, -100, 160, -96, -160, -96)
+
+[node name="WallVisualBottom" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.180392, 0.2, 1)
+polygon = PackedVector2Array(-160, 96, 160, 96, 160, 100, -160, 100)
+
+[node name="WallVisualLeft" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.180392, 0.2, 1)
+polygon = PackedVector2Array(-160, -100, -156, -100, -156, 100, -160, 100)
+
+[node name="WallVisualRight" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.180392, 0.2, 1)
+polygon = PackedVector2Array(156, -100, 160, -100, 160, 100, 156, 100)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-110, 60)
+
+[node name="Bed" parent="." instance=ExtResource("11_bed")]
+position = Vector2(-130, -70)
+
+[node name="Note" parent="." instance=ExtResource("4_prop")]
+position = Vector2(120, 70)
+verb = "Read"
+message = "A crumpled note: 'Unit 7. Do not forget.'"
+
+[node name="BatteryPickup" parent="." instance=ExtResource("5_battery")]
+position = Vector2(120, -70)
+
+[node name="HideSpot" parent="." instance=ExtResource("6_hide")]
+position = Vector2(-60, 60)
+
+[node name="Tenant" parent="." instance=ExtResource("7_tenant")]
+position = Vector2(110, 0)
+
+[node name="MemoryPhoto" parent="." instance=ExtResource("8_memory")]
+position = Vector2(-60, -70)
+fragment = ExtResource("9_memphoto")
+verb = "Examine"
+
+[node name="MemoryEnvelope" parent="." instance=ExtResource("8_memory")]
+position = Vector2(40, -70)
+fragment = ExtResource("10_memenv")
+verb = "Examine"
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

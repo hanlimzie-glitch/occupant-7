@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "envelope"
+title = "The Envelope"
+flashback_text = "Cash. A falsified inspection report signed in your hand. The sprinklers were never fixed. You pocketed the money instead."
+accept_text = "I took the money. I forged the report."
+deny_text = "Everyone cut corners back then. It wasn't just me."
+truth_weight = 18
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 2
+flashback_scene = "res://scenes/flashback/FlashbackEnvelope.tscn"

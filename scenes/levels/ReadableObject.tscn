@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/ReadableObject.gd" id="1_read"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_read"]
+size = Vector2(12, 12)
+
+[node name="ReadableObject" type="Area2D"]
+script = ExtResource("1_read")
+
+[node name="Icon" type="Polygon2D" parent="."]
+color = Color(0.686275, 0.701961, 0.729412, 0.85)
+polygon = PackedVector2Array(-4, -5, 4, -5, 4, 5, -4, 5)
+
+[node name="Fold" type="Polygon2D" parent="."]
+color = Color(0.4, 0.42, 0.46, 1)
+polygon = PackedVector2Array(1, -5, 4, -5, 4, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_read")

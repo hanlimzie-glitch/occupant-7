@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://components/CodeLock.gd" id="1_lock"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lock"]
+size = Vector2(16, 16)
+
+[node name="CodeLock" type="Area2D"]
+script = ExtResource("1_lock")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.164706, 0.180392, 0.2, 1)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[node name="Keypad" type="Polygon2D" parent="."]
+color = Color(0.498039, 0.705882, 0.788235, 0.8)
+polygon = PackedVector2Array(-4, -5, 4, -5, 4, 3, -4, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lock")

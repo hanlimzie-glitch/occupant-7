@@ -1,0 +1,118 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/CodeLockUI.gd" id="1_cl"]
+
+[node name="CodeLockUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1_cl")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -75.0
+offset_right = 80.0
+offset_bottom = 75.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+theme_override_constants/separation = 4
+
+[node name="Display" type="Label" parent="Panel/VBox"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.498039, 0.705882, 0.788235, 1)
+text = "____"
+
+[node name="Hint" type="Label" parent="Panel/VBox"]
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.541176, 0.556863, 0.6, 1)
+text = "Four digits."
+
+[node name="Pad" type="GridContainer" parent="Panel/VBox"]
+columns = 5
+
+[node name="D1" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "1"
+
+[node name="D2" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "2"
+
+[node name="D3" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "3"
+
+[node name="D4" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "4"
+
+[node name="D5" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "5"
+
+[node name="D6" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "6"
+
+[node name="D7" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "7"
+
+[node name="D8" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "8"
+
+[node name="D9" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "9"
+
+[node name="D0" type="Button" parent="Panel/VBox/Pad"]
+custom_minimum_size = Vector2(26, 18)
+text = "0"
+
+[node name="Row" type="HBoxContainer" parent="Panel/VBox"]
+theme_override_constants/separation = 3
+
+[node name="Submit" type="Button" parent="Panel/VBox/Row"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "Enter"
+
+[node name="Clear" type="Button" parent="Panel/VBox/Row"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "Clr"
+
+[node name="Force" type="Button" parent="Panel/VBox/Row"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(0.721569, 0.4, 0.34, 1)
+text = "Force"
+
+[node name="Close" type="Button" parent="Panel/VBox/Row"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "X"

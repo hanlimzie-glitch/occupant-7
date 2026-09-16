@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FlashlightConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/config/FlashlightConfig.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+max_battery = 100.0
+start_battery = 100.0
+drain_per_sec = 2.2
+battery_per_pickup = 50.0
+light_energy = 1.1
+light_range = 110.0
+low_battery_fraction = 0.2
+ambient_darkness = Color(0.16, 0.17, 0.2, 1)

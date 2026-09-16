@@ -1,0 +1,55 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/FinalChoice.gd" id="1_fc"]
+
+[node name="FinalChoice" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1_fc")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -50.0
+offset_right = 130.0
+offset_bottom = 50.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_constants/separation = 6
+
+[node name="Line" type="Label" parent="Panel/VBox"]
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.764706, 0.780392, 0.811765, 1)
+text = "The door of Unit 7. You can hear her behind it."
+
+[node name="Open" type="Button" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.498039, 0.705882, 0.788235, 1)
+text = "Open the door"
+
+[node name="TurnBack" type="Button" parent="Panel/VBox"]
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.721569, 0.4, 0.34, 1)
+text = "Turn back"

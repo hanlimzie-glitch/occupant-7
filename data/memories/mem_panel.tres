@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "panel"
+title = "The Panel"
+flashback_text = "The basement panel. The sprinkler valve you closed to stop the leak that was costing you money. You told yourself you'd fix it later. Later never came."
+accept_text = "I shut off the water. I chose the money."
+deny_text = "It was a temporary fix. The landlord should have paid."
+truth_weight = 22
+is_core = true
+restores_lucidity_on_accept = true
+presentation = 0

@@ -1,0 +1,215 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/Level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Bed.tscn" id="4_bed"]
+[ext_resource type="PackedScene" path="res://scenes/levels/Door.tscn" id="5_door"]
+[ext_resource type="PackedScene" path="res://scenes/levels/MemoryObject.tscn" id="6_memory"]
+[ext_resource type="PackedScene" path="res://scenes/levels/HideSpot.tscn" id="7_hide"]
+[ext_resource type="PackedScene" path="res://scenes/entities/tenant/Tenant.tscn" id="8_tenant"]
+[ext_resource type="PackedScene" path="res://scenes/entities/inspector/Inspector.tscn" id="9_inspector"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/Smoke.tscn" id="10_smoke"]
+[ext_resource type="Script" path="res://scenes/levels/Act2Director.gd" id="11_director"]
+[ext_resource type="PackedScene" path="res://scenes/levels/BatteryPickup.tscn" id="12_battery"]
+[ext_resource type="Resource" path="res://data/memories/mem_clipping.tres" id="13_clip"]
+[ext_resource type="Resource" path="res://data/memories/mem_tape.tres" id="14_tape"]
+[ext_resource type="Resource" path="res://data/memories/mem_report.tres" id="15_report"]
+[ext_resource type="Resource" path="res://data/memories/mem_panel.tres" id="16_panel"]
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(220, 8)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(8, 160)
+
+[node name="Act2" type="Node2D"]
+script = ExtResource("1_level")
+respawn_point = NodePath("Bed")
+darkness_path = NodePath("Darkness")
+
+[node name="Darkness" type="CanvasModulate" parent="."]
+color = Color(0.13, 0.15, 0.14, 1)
+
+[node name="Director" type="Node" parent="."]
+script = ExtResource("11_director")
+
+[node name="Lobby" type="Node2D" parent="."]
+
+[node name="Floor" type="Polygon2D" parent="Lobby"]
+color = Color(0.145098, 0.164706, 0.180392, 1)
+polygon = PackedVector2Array(-106, -76, 106, -76, 106, 76, -106, 76)
+
+[node name="Walls" type="StaticBody2D" parent="Lobby"]
+
+[node name="Top" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(0, -80)
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(0, 80)
+shape = SubResource("wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(-110, 0)
+shape = SubResource("wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Lobby/Walls"]
+position = Vector2(110, 0)
+shape = SubResource("wall_v")
+
+[node name="Label" type="Label" parent="Lobby"]
+offset_left = -20.0
+offset_top = -72.0
+offset_right = 40.0
+offset_bottom = -62.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "LOBBY"
+
+[node name="Bed" parent="." instance=ExtResource("4_bed")]
+position = Vector2(-80, -55)
+advance_flag = "act2_climax"
+next_scene = "res://scenes/levels/Act3.tscn"
+
+[node name="MemoryClipping" parent="Lobby" instance=ExtResource("6_memory")]
+position = Vector2(70, -50)
+fragment = ExtResource("13_clip")
+verb = "Read clipping"
+
+[node name="MemoryTape" parent="Lobby" instance=ExtResource("6_memory")]
+position = Vector2(70, 50)
+fragment = ExtResource("14_tape")
+verb = "Play tape"
+
+[node name="DoorToArchive" parent="Lobby" instance=ExtResource("5_door")]
+position = Vector2(106, 0)
+verb = "Archive"
+target_marker = NodePath("Markers/ToArchive")
+
+[node name="DoorToBasement" parent="Lobby" instance=ExtResource("5_door")]
+position = Vector2(0, 80)
+verb = "Down to basement"
+target_marker = NodePath("Markers/ToBasement")
+
+[node name="Archive" type="Node2D" parent="."]
+position = Vector2(320, 0)
+
+[node name="Floor" type="Polygon2D" parent="Archive"]
+color = Color(0.156863, 0.152941, 0.180392, 1)
+polygon = PackedVector2Array(-96, -66, 96, -66, 96, 66, -96, 66)
+
+[node name="Walls" type="StaticBody2D" parent="Archive"]
+
+[node name="Top" type="CollisionShape2D" parent="Archive/Walls"]
+position = Vector2(0, -70)
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Archive/Walls"]
+position = Vector2(0, 70)
+shape = SubResource("wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Archive/Walls"]
+position = Vector2(-100, 0)
+shape = SubResource("wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Archive/Walls"]
+position = Vector2(100, 0)
+shape = SubResource("wall_v")
+
+[node name="Label" type="Label" parent="Archive"]
+offset_left = -20.0
+offset_top = -62.0
+offset_right = 40.0
+offset_bottom = -52.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "ARCHIVE"
+
+[node name="MemoryReport" parent="Archive" instance=ExtResource("6_memory")]
+position = Vector2(60, 40)
+fragment = ExtResource("15_report")
+verb = "Read report"
+
+[node name="Inspector" parent="Archive" instance=ExtResource("9_inspector")]
+position = Vector2(0, 0)
+
+[node name="HideSpot" parent="Archive" instance=ExtResource("7_hide")]
+position = Vector2(-70, 45)
+
+[node name="DoorArchiveBack" parent="Archive" instance=ExtResource("5_door")]
+position = Vector2(-96, 0)
+verb = "Back to lobby"
+target_marker = NodePath("Markers/BackFromArchive")
+
+[node name="Basement" type="Node2D" parent="."]
+position = Vector2(0, 320)
+
+[node name="Floor" type="Polygon2D" parent="Basement"]
+color = Color(0.101961, 0.109804, 0.121569, 1)
+polygon = PackedVector2Array(-106, -66, 106, -66, 106, 66, -106, 66)
+
+[node name="Walls" type="StaticBody2D" parent="Basement"]
+
+[node name="Top" type="CollisionShape2D" parent="Basement/Walls"]
+position = Vector2(0, -70)
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Basement/Walls"]
+position = Vector2(0, 70)
+shape = SubResource("wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Basement/Walls"]
+position = Vector2(-110, 0)
+shape = SubResource("wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Basement/Walls"]
+position = Vector2(110, 0)
+shape = SubResource("wall_v")
+
+[node name="Label" type="Label" parent="Basement"]
+offset_left = -20.0
+offset_top = -62.0
+offset_right = 40.0
+offset_bottom = -52.0
+theme_override_font_sizes/font_size = 6
+theme_override_colors/font_color = Color(0.4, 0.42, 0.46, 1)
+text = "BASEMENT"
+
+[node name="Smoke1" parent="Basement" instance=ExtResource("10_smoke")]
+position = Vector2(30, 0)
+
+[node name="MemoryPanel" parent="Basement" instance=ExtResource("6_memory")]
+position = Vector2(80, 40)
+fragment = ExtResource("16_panel")
+verb = "Inspect panel"
+
+[node name="Tenant" parent="Basement" instance=ExtResource("8_tenant")]
+position = Vector2(-60, 30)
+
+[node name="BatteryPickup" parent="Basement" instance=ExtResource("12_battery")]
+position = Vector2(-80, -40)
+
+[node name="DoorBasementBack" parent="Basement" instance=ExtResource("5_door")]
+position = Vector2(0, -66)
+verb = "Up to lobby"
+target_marker = NodePath("Markers/BackFromBasement")
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="ToArchive" type="Marker2D" parent="Markers"]
+position = Vector2(232, 0)
+
+[node name="BackFromArchive" type="Marker2D" parent="Markers"]
+position = Vector2(88, 0)
+
+[node name="ToBasement" type="Marker2D" parent="Markers"]
+position = Vector2(0, 262)
+
+[node name="BackFromBasement" type="Marker2D" parent="Markers"]
+position = Vector2(0, 62)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-80, 30)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

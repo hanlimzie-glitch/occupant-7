@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MemoryFragment" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/MemoryFragment.gd" id="1_mem"]
+
+[resource]
+script = ExtResource("1_mem")
+id = "mailbox_letters"
+title = "The Mailboxes"
+flashback_text = "A wall of little brass doors, each a life. Unpaid bills. A child's postcard to a grandmother. An eviction notice you signed. When you look again, every letter is addressed to you. Every one says the same word: LIAR."
+accept_text = "I was the one they all trusted. And I failed every door."
+deny_text = "People always blame the manager for everything."
+truth_weight = 10
+is_core = false
+restores_lucidity_on_accept = true
+presentation = 1
